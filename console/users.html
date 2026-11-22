@@ -1311,7 +1311,7 @@
 <td>编辑</td>
 <td>—</td>
 <td>—</td>
-<td>改名称、上限、倍率、限速、三项上限、授权形状、账期。跟随模板的<strong>套餐</strong>形状由模板持有，要改先「脱钩」。</td>
+<td>改名称、上限、倍率、限速、三项上限、授权形状、账期。跟随模板的<strong>套餐</strong>形状由模板持有，要改先「脱钩」。去掉一条<strong>线路</strong>时，该用户自建的、有一段经过这条<strong>线路</strong>的转发规则随之删除（已停用、已停止的也删）；去掉一台<strong>服务器</strong>的服务器代理或一个<strong>成品节点</strong>时，链尾的落地节点或链式代理在这台<strong>服务器</strong>上、在单服务器线路上挑了这台<strong>服务器</strong>上的节点以协议经过、或链尾是这个<strong>成品节点</strong>的自建转发规则同样随之删除（建这样的规则会因套餐没有覆盖而被拒），清单里单列并写明是哪一处、哪台<strong>服务器</strong>或哪个<strong>成品节点</strong>；经组合线路或<strong>成品节点</strong>以协议经过这台<strong>服务器</strong>的规则不在此列；出口经这些规则派生的链式代理的转发规则也一并删除，专属直配规则也在内，清单里单列并写明经的是哪条规则。保存前先列出这些规则，确认后才保存。删掉的规则不会因为之后把对象加回<strong>套餐</strong>而回来。保存被拒并报「规则 … 的路径展开不出」时，是报错点名的那条规则存着的路径与它的定义对不上：按它应有的路径与链尾重新编辑保存那条规则，再保存<strong>套餐</strong>（这时直接删那条规则同样会被拒）。</td>
 </tr>
 <tr>
 <td>脱钩 / 挂载到模板 / 存为模板</td>
@@ -1353,7 +1353,7 @@
 <td>删除</td>
 <td>—</td>
 <td>—</td>
-<td>冻结最终计费流水后删除，覆盖的<strong>服务器</strong>授权随之失效。不可撤销。</td>
+<td>冻结最终计费流水后删除，覆盖的<strong>服务器</strong>授权随之失效。确认框先列出随之删除的该用户自建转发规则（已停用、已停止的也删，端口随之释放）：经过这份<strong>套餐</strong>所卖<strong>线路</strong>的，以及链尾的落地节点或链式代理、或在单服务器线路上挑的以协议经过的节点所在<strong>服务器</strong>的服务器代理由这份<strong>套餐</strong>所卖、或链尾的<strong>成品节点</strong>由这份<strong>套餐</strong>所卖的（后一类单列并写明是哪一处）；<strong>成品节点</strong>派生的规则与凭据一并删除；专属直配规则不因删除<strong>套餐</strong>而删，以这份<strong>套餐</strong>计量的专属直配规则随之暂停下发；出口经随之删除的规则派生的链式代理的转发规则一并删除，专属直配规则也在内，清单里单列并写明经的是哪条规则。不可撤销。</td>
 </tr>
 </tbody>
 </table>
@@ -1570,7 +1570,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"用户","level":"4.2","depth":1,"next":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"previous":{"title":"总览","level":"4.1","depth":1,"path":"console/overview.md","ref":"console/overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.41"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/users.md","mtime":"2026-11-20T09:41:05.897Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-21T16:28:14.095Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"用户","level":"4.2","depth":1,"next":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"previous":{"title":"总览","level":"4.1","depth":1,"path":"console/overview.md","ref":"console/overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/users.md","mtime":"2026-11-22T14:20:19.530Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
