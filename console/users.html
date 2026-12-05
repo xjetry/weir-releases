@@ -583,7 +583,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.11" data-path="certificates.html">
+        <li class="chapter " data-level="4.11" data-path="providers.html">
+            
+                <a href="providers.html">
+            
+                    
+                    上游面板
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.12" data-path="certificates.html">
             
                 <a href="certificates.html">
             
@@ -596,7 +609,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.12" data-path="logs.html">
+        <li class="chapter " data-level="4.13" data-path="logs.html">
             
                 <a href="logs.html">
             
@@ -609,7 +622,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.13" data-path="settings.html">
+        <li class="chapter " data-level="4.14" data-path="settings.html">
             
                 <a href="settings.html">
             
@@ -622,25 +635,12 @@
             
         </li>
     
-        <li class="chapter " data-level="4.14" data-path="license.html">
+        <li class="chapter " data-level="4.15" data-path="license.html">
             
                 <a href="license.html">
             
                     
                     许可证
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="4.15" data-path="federation.html">
-            
-                <a href="federation.html">
-            
-                    
-                    上游面板与联邦
             
                 </a>
             
@@ -1127,7 +1127,7 @@
 <td>用户名</td>
 <td>只读</td>
 <td>—</td>
-<td>平台管理员带「管理员」徽标，租户管理员带「租户管理员」徽标；联邦用户名旁有「镜像」限定语。顶部筛选框只按用户名过滤。</td>
+<td>平台管理员带「管理员」徽标，租户管理员带「租户管理员」徽标。顶部筛选框只按用户名过滤。</td>
 </tr>
 <tr>
 <td>套餐用量</td>
@@ -1145,7 +1145,7 @@
 <td>状态</td>
 <td>只读</td>
 <td>—</td>
-<td>本面板对账号的裁决（启用 / 停用）；被上游面板拒收时另挂一枚徽标。</td>
+<td>本面板对账号的裁决（启用 / 停用）。</td>
 </tr>
 <tr>
 <td>账户到期</td>
@@ -1391,7 +1391,8 @@
 </table>
 <p>有例外的行带「已定制」徽标。可直连、可落地、可作入口、可作出口这几个角色属性按<strong>授权体</strong>授予，这里不改，要改去卖出这台<strong>服务器</strong>的那份<strong>套餐</strong>里改对应条目。</p>
 <h3 id="线路">线路</h3>
-<p>这位用户名下跑着的全部<strong>线路实例</strong>：端口转发与链式代理两族一张表，与网络 › 线路的实例表是同一张（列、行操作与规则行的「线路」一格都相同），只是属主固定为这位用户、不再出现用户筛选。形态筛选、搜索词与页码写在地址栏里，刷新与回退仍在原处。这里点「新建规则」，表单预填这位用户。页签只对平台管理员出现。</p>
+<p>这位用户名下跑着的全部<strong>线路实例</strong>：平台管理员在此页签看到该用户的端口转发与链式代理两族实例，与网络 › 线路的实例表是同一张（列、行操作与规则行的「线路」一格都相同），只是属主固定为这位用户、不再出现用户筛选。形态筛选、搜索词与页码写在地址栏里，刷新与回退仍在原处。这里点「新建规则」，表单预填这位用户。</p>
+<p>租户管理员同样可见本租户名下子用户的「线路」页签与转发规则详情页，用于代子用户查看、新建、编辑、启停、恢复、探测与删除转发规则（含启用或恢复端口被占时的当场指定新端口或重抽空闲端口，以及在规则表单链尾代该子用户粘贴添加外部代理落地 URI）；所有写入均按该子用户零售套餐、租户批发包络与租户聚合上限校验，拒因与明细按租户受众脱敏（不展开未单独获授的内部服务器或服务器上的占用进程信息）。专属直配、存为组合线路、链式代理总表与成品实例监听端口调整仍为平台管理员专属。</p>
 <h3 id="公共节点">公共节点</h3>
 <p>只读。列：代理、地址、来自套餐。在期<strong>套餐</strong>圈中的<strong>公共节点</strong>进入该用户的订阅与节点清单；它不改写凭据，也不统计流量。圈选与移除在「套餐管理」的套餐编辑器里做。</p>
 <h3 id="隧道设备">隧道设备</h3>
@@ -1415,7 +1416,7 @@
 <td>身份数</td>
 <td>只读</td>
 <td>—</td>
-<td>展开看这台设备在各条线路上的身份。</td>
+<td>展开看这台设备在各条线路上的身份；就绪的身份可直接「下载 .conf」。</td>
 </tr>
 <tr>
 <td>启停</td>
@@ -1425,7 +1426,7 @@
 </tr>
 </tbody>
 </table>
-<p>「添加设备」按钮只在 WireGuard 隧道这项可选功能开着时出现。设备归用户，一台设备在它持有的每条线路上共用同一组身份。</p>
+<p>「添加设备」按钮只在 WireGuard 隧道这项可选功能开着时出现。设备归用户，一台设备在它持有的每条线路上共用同一组身份。平台管理员与租户管理员均可在用户详情的「隧道设备」页签管理名下用户的设备并下载就绪身份的 WireGuard <code>.conf</code> 配置；租户管理员仅能看到本租户终端子用户的设备，且不显示平台内部服务器信息。</p>
 <h3 id="用量明细">用量明细</h3>
 <p>按<strong>服务器</strong>与面列出累计用量：转发上行、转发下行、网卡流量。<strong>服务器</strong>被删除后，行上写「服务器已删除」与 id 前八位。</p>
 <h3 id="计费流水">计费流水</h3>
@@ -1507,6 +1508,12 @@
 <td>—</td>
 <td>用户持有<strong>成品节点</strong>实例时出现，逐个轮换；成品实例、端口和路径不变，手动导入的节点要重新导入。</td>
 </tr>
+<tr>
+<td>链式代理凭据</td>
+<td>—</td>
+<td>—</td>
+<td>用户持有自建链式代理凭据时出现，逐个轮换；旧凭据立即失效并同步到<strong>服务器</strong>，订阅面需重新拉取，普通用户凭据与直连面不受影响。</td>
+</tr>
 </tbody>
 </table>
 <h2 id="注意">注意</h2>
@@ -1516,7 +1523,6 @@
 <li>登录密码明文只在交付包里出现一次，关掉弹窗后只能在「安全」页签重置。</li>
 <li>同一用户下，一台<strong>服务器</strong>在任意时刻至多被一份<strong>套餐</strong>覆盖；新<strong>套餐</strong>可以在旧<strong>套餐</strong>到期的那一刻接上。</li>
 <li>停用用户立即收回接入与转发，但不暂停<strong>套餐</strong>账期：结算日照常结算。平台管理员账号不能停用或删除，忘记密码用命令行 <code>admin passwd</code> 重置。</li>
-<li>联邦用户由接入方面板同步，不能在本面板单独删除；删除所属<strong>租户</strong>会连带回收它的全部对象。</li>
 <li>没有任何<strong>套餐</strong>覆盖的流量不入账，记为未归账流量；它跨账期累加，不与<strong>套餐</strong>的超额相加。</li>
 </ul>
 <h2 id="相关">相关</h2>
@@ -1570,7 +1576,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"用户","level":"4.2","depth":1,"next":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"previous":{"title":"总览","level":"4.1","depth":1,"path":"console/overview.md","ref":"console/overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/users.md","mtime":"2026-11-22T14:20:19.530Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"用户","level":"4.2","depth":1,"next":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"previous":{"title":"总览","level":"4.1","depth":1,"path":"console/overview.md","ref":"console/overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/users.md","mtime":"2026-12-01T18:07:09.598Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

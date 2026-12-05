@@ -583,7 +583,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.11" data-path="../certificates.html">
+        <li class="chapter " data-level="4.11" data-path="../providers.html">
+            
+                <a href="../providers.html">
+            
+                    
+                    上游面板
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.12" data-path="../certificates.html">
             
                 <a href="../certificates.html">
             
@@ -596,7 +609,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.12" data-path="../logs.html">
+        <li class="chapter " data-level="4.13" data-path="../logs.html">
             
                 <a href="../logs.html">
             
@@ -609,7 +622,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.13" data-path="../settings.html">
+        <li class="chapter " data-level="4.14" data-path="../settings.html">
             
                 <a href="../settings.html">
             
@@ -622,25 +635,12 @@
             
         </li>
     
-        <li class="chapter " data-level="4.14" data-path="../license.html">
+        <li class="chapter " data-level="4.15" data-path="../license.html">
             
                 <a href="../license.html">
             
                     
                     许可证
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="4.15" data-path="../federation.html">
-            
-                <a href="../federation.html">
-            
-                    
-                    上游面板与联邦
             
                 </a>
             
@@ -1098,7 +1098,7 @@
                                 
                                 <h1 id="服务器地址">服务器地址</h1>
 <p>一台服务器交给别人拨的地址只有一张表，每行是一个 IP 或域名，带代理入口与转发入口两个位。</p>
-<p>代理入口给客户端连接（分享链接、隧道设备配置、联邦导出），转发入口给端口转发的入口与其它服务器拨到本机。域名绑定保存后自动成为表里的一行。</p>
+<p>代理入口给客户端连接（分享链接、隧道设备配置），转发入口给端口转发的入口与其它服务器拨到本机。域名绑定保存后自动成为表里的一行。</p>
 <blockquote>
 <p>在哪里：网络 › 服务器 › 详情 › 配置 › 服务器地址</p>
 </blockquote>
@@ -1137,13 +1137,13 @@
 <td>来源 <code>origin</code></td>
 <td>只读</td>
 <td>按写入者</td>
-<td>上报（agent 上报的公网地址）、agent 声明、上游面板（联邦镜像同步）、域名绑定（DNS 管理保存的名字）、手工（本页添加）。</td>
+<td>上报（agent 上报的公网地址）、agent 声明、域名绑定（DNS 管理保存的名字）、手工（本页添加）。</td>
 </tr>
 <tr>
 <td>代理入口 <code>proxy_entry</code></td>
 <td>否</td>
 <td>上报与手工行开，域名绑定行关</td>
-<td>开着的行按表序第一条给分享链接、隧道设备配置与联邦导出作客户端连接地址。</td>
+<td>开着的行按表序第一条给分享链接与隧道设备配置作客户端连接地址。</td>
 </tr>
 <tr>
 <td>转发入口 <code>forward_entry</code></td>
@@ -1173,7 +1173,7 @@
 </table>
 <h2 id="生效规则">生效规则</h2>
 <p>每个地址族、每个位各取表序第一条「开了该位、来源在场、能服务该族」的行。字面量只服务自己的族；域名看记录：还没解析过的名字两族都算，解析到没有记录的族不算。关掉服务器 IPv6 后，v6 字面量不再可用，也不再有 v6 的生效行。表序、位、上报撤回都会改生效行，保存前的确认框把改动前后的客户端连接地址摊开给你看。</p>
-<p>概览页签的「地址」卡按四格摘要这四个生效行，没有的族写「无」；镜像页签同一组字段。</p>
+<p>概览页签的「地址」卡按四格摘要这四个生效行，没有的族写「无」。</p>
 <h2 id="域名">域名</h2>
 <ul>
 <li>行标签写成 <code>名字 (记录)</code>：有记录时括号里列出 A 与 AAAA，如 <code>a.example.com (1.1.1.1, ::1)</code>；还没解析过显示 <code>(解析中)</code>，名字不存在或解析到没有记录显示 <code>(无记录)</code>；最近一次解析失败但有旧答案时追加「解析失败，沿用上次答案」。</li>
@@ -1184,8 +1184,7 @@
 <ul>
 <li>经 CDN 代理（小黄云）的域名绑定行不承载原始 TCP / UDP，不能作转发入口，开关置灰并说明原因。</li>
 <li>被线路钉住的行不能关转发入口，也不能删除；按钮置灰并提示引用数，先在线路里改用其它地址。排序不受钉住限制。</li>
-<li>上报行、域名绑定行与上游面板行由来源维护，不能删除；不用时关掉它的两个位。只有手工行可删。</li>
-<li>上游面板的镜像服务器的表由上游面板同步，本地只读。</li>
+<li>上报行与域名绑定行由来源维护，不能删除；不用时关掉它的两个位。只有手工行可删。</li>
 <li>表里没有一行开着转发入口时，这台服务器不能作为被拨目标；没有一行开着代理入口时，它上面的线路进不了订阅。</li>
 <li>保存期间服务端多了一行（新上报的族、新保存的绑定），保存会被拒并提示重载；重载后再改。</li>
 </ul>
@@ -1194,7 +1193,6 @@
 <li>旧「对外 v4 / v6」与旧「对外域名」= 现在代理入口位的生效行。选中过的域名迁移成一条开着代理入口位、排在表首的域名绑定行；手工填的字面量成为开着两个位的手工行；跟随上报的槽不生成行，上报行本来就开着两个位。</li>
 <li>旧「转发 IP」表 = 现在转发入口位。原来启用的行开着转发入口，原来停用的行关着；线路钉住的行不变。</li>
 <li>经 CDN 代理的域名原来同时给端口转发作入口；迁移后端口转发入口改为表里第一条开着转发入口位的行（通常是上报地址），订阅仍是域名。</li>
-<li>面板启动日志里的迁移回执给出三项计数：默认拨号地址因置顶改变的机器数、上报行重新开位的机器数、镜像上曾选中的域名被放弃的机器数。</li>
 </ul>
 <h2 id="相关">相关</h2>
 <ul>
@@ -1245,7 +1243,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"地址与域名","level":"4.6.2","depth":2,"next":{"title":"能力位","level":"4.6.3","depth":2,"path":"console/servers/access-mask.md","ref":"console/servers/access-mask.md","articles":[]},"previous":{"title":"接入与安装命令","level":"4.6.1","depth":2,"path":"console/servers/enroll.md","ref":"console/servers/enroll.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/servers/addresses.md","mtime":"2026-11-22T14:20:19.529Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"地址与域名","level":"4.6.2","depth":2,"next":{"title":"能力位","level":"4.6.3","depth":2,"path":"console/servers/access-mask.md","ref":"console/servers/access-mask.md","articles":[]},"previous":{"title":"接入与安装命令","level":"4.6.1","depth":2,"path":"console/servers/enroll.md","ref":"console/servers/enroll.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/servers/addresses.md","mtime":"2026-11-25T14:14:22.848Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

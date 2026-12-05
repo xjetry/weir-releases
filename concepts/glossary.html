@@ -583,7 +583,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.11" data-path="../console/certificates.html">
+        <li class="chapter " data-level="4.11" data-path="../console/providers.html">
+            
+                <a href="../console/providers.html">
+            
+                    
+                    上游面板
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.12" data-path="../console/certificates.html">
             
                 <a href="../console/certificates.html">
             
@@ -596,7 +609,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.12" data-path="../console/logs.html">
+        <li class="chapter " data-level="4.13" data-path="../console/logs.html">
             
                 <a href="../console/logs.html">
             
@@ -609,7 +622,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.13" data-path="../console/settings.html">
+        <li class="chapter " data-level="4.14" data-path="../console/settings.html">
             
                 <a href="../console/settings.html">
             
@@ -622,25 +635,12 @@
             
         </li>
     
-        <li class="chapter " data-level="4.14" data-path="../console/license.html">
+        <li class="chapter " data-level="4.15" data-path="../console/license.html">
             
                 <a href="../console/license.html">
             
                     
                     许可证
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="4.15" data-path="../console/federation.html">
-            
-                <a href="../console/federation.html">
-            
-                    
-                    上游面板与联邦
             
                 </a>
             
@@ -1195,6 +1195,66 @@
 <td>无独立俗称</td>
 <td><code>TERM.balance</code> / <code>PORTAL_TERM.balance</code></td>
 </tr>
+<tr>
+<td>上游面板</td>
+<td>无独立条目</td>
+<td>联邦上游</td>
+<td><code>AdminProviderPanel</code></td>
+</tr>
+<tr>
+<td>联邦令牌</td>
+<td>无独立条目</td>
+<td>接入令牌</td>
+<td><code>AdminFederationToken</code></td>
+</tr>
+<tr>
+<td>委托子用户</td>
+<td>无独立条目</td>
+<td>上游子用户</td>
+<td><code>AdminTenantDelegatedUser</code></td>
+</tr>
+<tr>
+<td>委托规则</td>
+<td>无独立条目</td>
+<td>上游转发规则</td>
+<td><code>AdminForwardRule</code> (<code>user_origin=DELEGATED</code>)</td>
+</tr>
+<tr>
+<td>转发规则段</td>
+<td>无独立条目</td>
+<td>规则委托映射</td>
+<td><code>AdminForwardRuleDelegatedBinding</code></td>
+</tr>
+<tr>
+<td>用量拉取</td>
+<td>无独立条目</td>
+<td>拉账</td>
+<td><code>FederationService.PullDelegatedUsage</code></td>
+</tr>
+<tr>
+<td>用量水位</td>
+<td>无独立条目</td>
+<td>拉取水位</td>
+<td><code>provider_panels.usage_watermark_unix</code></td>
+</tr>
+<tr>
+<td>接入方标识</td>
+<td>无独立条目</td>
+<td>消费者标识</td>
+<td><code>X-Weir-Federation-Consumer-Id</code></td>
+</tr>
+<tr>
+<td>委托同步作业</td>
+<td>无独立条目</td>
+<td>委托队列作业</td>
+<td><code>delegated_sync_jobs</code></td>
+</tr>
+<tr>
+<td>摘要对账</td>
+<td>无独立条目</td>
+<td>委托对账</td>
+<td><code>FederationService.ListDelegatedForwardRuleDigests</code></td>
+</tr>
 </tbody>
 </table>
 <ul>
@@ -1251,7 +1311,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"术语对照","level":"3.7","depth":1,"next":{"title":"总览","level":"4.1","depth":1,"path":"console/overview.md","ref":"console/overview.md","articles":[]},"previous":{"title":"订阅与客户端","level":"3.6","depth":1,"path":"concepts/subscription.md","ref":"concepts/subscription.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"concepts/glossary.md","mtime":"2026-11-22T14:20:19.525Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"术语对照","level":"3.7","depth":1,"next":{"title":"总览","level":"4.1","depth":1,"path":"console/overview.md","ref":"console/overview.md","articles":[]},"previous":{"title":"订阅与客户端","level":"3.6","depth":1,"path":"concepts/subscription.md","ref":"concepts/subscription.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"concepts/glossary.md","mtime":"2026-12-03T18:43:30.089Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

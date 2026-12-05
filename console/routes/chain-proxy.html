@@ -583,7 +583,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.11" data-path="../certificates.html">
+        <li class="chapter " data-level="4.11" data-path="../providers.html">
+            
+                <a href="../providers.html">
+            
+                    
+                    上游面板
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.12" data-path="../certificates.html">
             
                 <a href="../certificates.html">
             
@@ -596,7 +609,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.12" data-path="../logs.html">
+        <li class="chapter " data-level="4.13" data-path="../logs.html">
             
                 <a href="../logs.html">
             
@@ -609,7 +622,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.13" data-path="../settings.html">
+        <li class="chapter " data-level="4.14" data-path="../settings.html">
             
                 <a href="../settings.html">
             
@@ -622,25 +635,12 @@
             
         </li>
     
-        <li class="chapter " data-level="4.14" data-path="../license.html">
+        <li class="chapter " data-level="4.15" data-path="../license.html">
             
                 <a href="../license.html">
             
                     
                     许可证
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="4.15" data-path="../federation.html">
-            
-                <a href="../federation.html">
-            
-                    
-                    上游面板与联邦
             
                 </a>
             
@@ -1151,16 +1151,10 @@
 <td>多段链中不是最终出口，不可据它判断最后出网位置。</td>
 </tr>
 <tr>
-<td>状态 <code>state</code></td>
+<td>运行态 <code>standing</code></td>
 <td>只读</td>
-<td>当前连接与回执</td>
-<td>等待、已应用、被拒绝或机器离线；不是整台机器的状态。</td>
-</tr>
-<tr>
-<td>拒绝原因 <code>degraded_reason</code></td>
-<td>只读</td>
-<td>可执行时为空</td>
-<td>说明当前为什么不能运行；与状态可以同时非空。</td>
+<td>按当前连接与回执</td>
+<td><code>standing.emission</code> 说明面板是否放行与扣发原因（<code>state</code> / <code>reason</code>），<code>standing.receipt</code> 说明机器落地状态（<code>applied</code> / <code>pending</code> / <code>failed</code> / <code>unknown</code> / <code>not_applicable</code>）与确定性拒收（<code>runtime_rejection</code>），<code>standing.carriage_fault</code> 独立说明承载代理平面是否异常。</td>
 </tr>
 <tr>
 <td>来源 <code>origin</code>、席位 <code>seat</code></td>
@@ -1176,7 +1170,16 @@
 <li>成品入口、成品席位、用户链席位与规则派生链要看所有者引用；不能单独删除席位来改链。</li>
 <li>下发状态描述进度，拒绝原因描述障碍。机器拒绝可同时表现为拒绝状态与 <code>agent_rejected</code>，并不矛盾。</li>
 <li>面板扣发与机器确定性拒绝会撤掉连接材料；平面应用失败可能瞬时恢复，保留材料。材料是否还在不能单独证明可用。</li>
-<li>出口进这条链式代理的端口转发规则随它扣下，规则每一跳的扣发原因就是这里的拒绝原因；拒绝原因是熔断覆盖或联邦席位那两类时，规则不随之扣下。</li>
+<li>出口进这条链式代理的端口转发规则随它扣下，规则每一跳的扣发原因就是这里的拒绝原因；拒绝原因是熔断覆盖时，规则不随之扣下。</li>
+<li>链式代理所在的协议面被扣发时（例如证书不在有效期内、证书材料缺失或解不开、机器没有这张面所需的代理内核），这条链式代理随面一起不下发，拒绝原因就是面的扣发原因；证书续期、换新或回到有效期内后自动恢复，不需要改链式代理。</li>
+<li>多段链式代理（以及借用成品链的链式代理）的下游席位在下游服务器上未通过投影、协议面扣发或代理内核兼容性检查时，入口链式代理随之不下发；一般情形下拒绝原因沿用下游席位的主因并附带一条指向该下游席位的指引，控制台、门户卡片与订阅略去行给出同一主因；下游恢复后入口自动恢复。以下情形不按这条读：<ul>
+<li>入口带中转、下游死在链式代理行自身（行级缺陷）时，入口读到的是 <code>relay_dark</code>，不带席位指引。</li>
+<li>下游席位既没下发也没有给出原因时，入口同样不下发，但不带拒绝原因。</li>
+<li>下游席位因熔断覆盖或机器运行期回执被扣时，入口一侧的读不跨机重算这些段，入口照常下发。</li>
+</ul>
+</li>
+<li>入口在自己那台服务器上也有原因（面停用、入口所在的协议面被扣发、套餐到期、服务器停用、端口上限等）时，先显示入口自己的原因，修好之后才显示下游席位的原因。入口那台服务器的代理内核版本或协议兼容性问题例外：下游席位不在发时显示的是下游的原因，下游恢复之后才显示入口的兼容性问题；入口那台服务器缺这张面所需的代理内核属于协议面被扣发，先显示。</li>
+<li>进这条链式代理的端口转发规则自己某一段也有原因（例如中转机套餐到期）时，规则显示自己的原因，链式代理一行仍显示链式代理的原因。</li>
 <li>带中转的链式代理首跳没在发（<code>relay_dark</code>）时，若属主的准入也不过——套餐或授权体额度用尽、成员机共享额度用尽、到期一类——拒绝原因写准入的那个码（如 <code>plan_exhausted</code>、<code>server_exhausted</code>），控制台、门户和进它的规则读到同一个码；属主恢复之后中转仍没在发，才回到 <code>relay_dark</code>。别的拒绝原因不因属主准入不过而改写。</li>
 </ul>
 <h2 id="相关">相关</h2>
@@ -1228,7 +1231,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"链式代理","level":"4.8.2","depth":2,"next":{"title":"组合线路","level":"4.8.3","depth":2,"path":"console/routes/composite.md","ref":"console/routes/composite.md","articles":[]},"previous":{"title":"端口转发","level":"4.8.1","depth":2,"path":"console/routes/port-forward.md","ref":"console/routes/port-forward.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/routes/chain-proxy.md","mtime":"2026-11-22T14:20:19.528Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"链式代理","level":"4.8.2","depth":2,"next":{"title":"组合线路","level":"4.8.3","depth":2,"path":"console/routes/composite.md","ref":"console/routes/composite.md","articles":[]},"previous":{"title":"端口转发","level":"4.8.1","depth":2,"path":"console/routes/port-forward.md","ref":"console/routes/port-forward.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/routes/chain-proxy.md","mtime":"2026-12-01T18:07:09.597Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

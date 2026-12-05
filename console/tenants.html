@@ -583,7 +583,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.11" data-path="certificates.html">
+        <li class="chapter " data-level="4.11" data-path="providers.html">
+            
+                <a href="providers.html">
+            
+                    
+                    上游面板
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.12" data-path="certificates.html">
             
                 <a href="certificates.html">
             
@@ -596,7 +609,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.12" data-path="logs.html">
+        <li class="chapter " data-level="4.13" data-path="logs.html">
             
                 <a href="logs.html">
             
@@ -609,7 +622,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.13" data-path="settings.html">
+        <li class="chapter " data-level="4.14" data-path="settings.html">
             
                 <a href="settings.html">
             
@@ -622,25 +635,12 @@
             
         </li>
     
-        <li class="chapter " data-level="4.14" data-path="license.html">
+        <li class="chapter " data-level="4.15" data-path="license.html">
             
                 <a href="license.html">
             
                     
                     许可证
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="4.15" data-path="federation.html">
-            
-                <a href="federation.html">
-            
-                    
-                    上游面板与联邦
             
                 </a>
             
@@ -1097,35 +1097,46 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="租户">租户</h1>
-<p>租户是拿到你一部分服务器授权、再卖给自己用户的下游面板。</p>
+<p>租户是按所持批发套餐向其子用户零售授权体的分区。</p>
 <blockquote>
 <p>在哪里：运营 › 租户 › 租户列表 / 计费流水 / 计费审计</p>
 </blockquote>
 <h2 id="页签">页签</h2>
 <ul>
-<li>租户列表：每个<strong>租户</strong>一行，列出域名、模式（本地 / 联邦）、状态、批发上限与批发倍率、最近通信；「新建租户」也在这里。开了联邦时页头右侧有去<strong>上游面板</strong>的入口。</li>
-<li>计费流水：选一个<strong>用户</strong>或一个<strong>租户</strong>，看它每个账期冻结下来的流水；非平台租户的流水按批发口径记。</li>
+<li>租户列表：每个<strong>租户</strong>一行，列出域名、模式（本地或联邦）与状态；「新建租户」也在这里。开启跨面板联邦功能后可创建联邦模式<strong>租户</strong>（也可经 <code>weir-panel merchant add --mode federated</code> 创建）。批发套餐在租户详情的「批发套餐」页签查看与管理。</li>
+<li>计费流水：选一个<strong>用户</strong>或一个<strong>租户</strong>，看它每个账期冻结下来的流水；非平台租户的流水来自该租户的批发套餐。</li>
 <li>计费审计：按时间窗（近 24 小时、近 7 天、全部）列出没能正常入账的流量，如计数器回退、无可归属套餐、套餐超额流量。</li>
 </ul>
-<p>点<strong>租户</strong>名进详情，详情页有概览、分销授权、<strong>计费</strong>三个页签，联邦<strong>租户</strong>另有联邦令牌页签：</p>
+<p>点<strong>租户</strong>名进详情，非默认租户详情页有概览、批发套餐、<strong>计费</strong>三个页签：</p>
 <ul>
-<li>概览：名称、域名与它绑定的<strong>证书</strong>、类型、批发上限、批发倍率、账期、起算与有效期。</li>
-<li>分销授权：一台<strong>服务器</strong>一行，设端口池、端口上限、能力上界、共享<strong>节点</strong>与账期流量上限，可调账。</li>
-<li><strong>计费</strong>：账期总额、批发计费流水与调账记录。</li>
-<li>联邦令牌：下游面板连进来用的令牌，明文只展示一次；可重置或全部吊销。</li>
+<li>概览：名称、类型、起算与有效期；本地<strong>租户</strong>包含登录域名与<strong>证书</strong>绑定，联邦模式<strong>租户</strong>不配置登录域名与<strong>证书</strong>，改为展示最近接入时间，并在下方管理<strong>联邦令牌</strong>（签发时明文仅显示一次，可随时吊销；命令行对应 <code>weirctl call AdminService/CreateFederationToken</code>、<code>AdminService/ListFederationTokens</code>、<code>AdminService/RevokeFederationToken</code>）及查看只读的「委托子用户」表（展示自动生成的名称、已准入服务器、已准入成品节点、建立时间、最近变更与「已用 / 上限」占用；命令行对应 <code>weirctl call AdminService/ListTenantDelegatedUsers</code>）。委托子用户不出现在用户主清单中，且不可经用户管理写口手工修改或登录门户。</li>
+<li>批发套餐：签发、编辑、续期、追加流量、调账、合并该租户的批发<strong>套餐</strong>以及定向报价单；统一决定该租户可售的授权体集合与能力位上界，并承载租户聚合的每机规则数、每机转发端口数、每机设备数与活跃子用户数上限；获授服务器代理后，该服务器上全部可售公开部署均对子用户开放；获授<strong>成品节点</strong>即可把整件成品零售给子用户，不必另行获授它线路段与落地所在的<strong>服务器</strong>。联邦模式<strong>租户</strong>的批发<strong>套餐</strong>仅可包含本面板自有资源，不可再转授从更上游同步来的镜像项。</li>
+<li><strong>计费</strong>：批发计费流水（该租户批发套餐的已结算账期）。</li>
+</ul>
+<h2 id="租户台视图">租户台视图</h2>
+<p>租户管理员登录本租户域名后的导航包含只读的<strong>授权体</strong>目录（<code>/authorization-bodies</code>），按类别分页签列出本<strong>租户</strong>当前可用的全部六类<strong>授权体</strong>（在效或未到期批发套餐覆盖，且该类可配能力位上界非零的<strong>服务器代理</strong>、<strong>成品节点</strong>、<strong>公共节点</strong>、<strong>单服务器线路</strong>、<strong>组合线路</strong>、<strong>隧道线路</strong>；可配能力位上界为零的授权体视作未获授，不出现在目录与零售表单候选中）：</p>
+<ul>
+<li>目录随平台签发、到期、暂停、恢复或合并批发套餐同步变化；批发套餐暂停、尚未开始或当前执行轴可配能力位上界为零（但持有轴仍有非零上界）时，对应条目仍留在目录中，状态标为「未在服务（暂停或尚未生效）」。</li>
+<li>仅展示已获授对象自身的名称、类别、标识与服务状态，不展开<strong>组合线路</strong>、<strong>成品节点</strong>或<strong>隧道线路</strong>背后未单独获授的内部服务器，也不提供编辑或跳转至平台详情页的入口。</li>
+<li>在用户详情的「线路」页签及规则详情页（<code>/routes/forward/&lt;规则 ID&gt;</code>）中，租户管理员可代名下终端子用户查看、新建、编辑、启停、恢复、探测与删除转发规则，并可在规则表单链尾代该子用户粘贴添加外部代理落地地址；启用或恢复因端口被占受阻时，可在弹窗内当场指定新入口端口或让系统重抽空闲端口一次完成。所有写入同时校验子用户零售套餐准入、租户批发包络与租户聚合上限，拒因与规则详情按租户受众裁剪，不暴露未直授的内部物理服务器或服务器上的占用进程。</li>
+<li>在用户详情页中，租户管理员可代本租户终端子用户管理「隧道设备」（列表、新建、改名、启停、删除与就绪身份的 <code>.conf</code> 配置下载）并在「安全」页签轮换用户凭据、<strong>成品节点</strong>实例凭据与自建链式代理凭据；受限于子用户零售套餐、租户批发包络与租户聚合设备上限，且对本租户终端子用户以外的账号或对象均按不存在处理。</li>
 </ul>
 <h2 id="注意">注意</h2>
 <ul>
-<li>本地<strong>租户</strong>靠域名把请求路由到它自己的登录面，所以域名必填；联邦<strong>租户</strong>由下游面板持令牌主动连进来，本面板从不主动连它。</li>
-<li>端口上限是准入门也是渲染上限：超额的新端口写入被拒；渲染时部署与<strong>链式代理</strong>的监听先占上限，剩下不够的转发规则从<strong>服务器</strong>上摘掉，最新建的先让位。所以已占可以高于上限，那说明已有转发规则没在<strong>服务器</strong>上跑。</li>
-<li>单台<strong>服务器</strong>的流量上限随<strong>租户</strong>账期重置，超限即停该<strong>服务器</strong>的全部使用面；改批发上限会按新上限重切本账期已落账的量，并记一条调账。</li>
-<li>端口池是许可范围，池之间允许重叠；缩小端口池不迁移已有的监听。</li>
+<li>本地<strong>租户</strong>靠域名把请求路由到它自己的登录面，所以域名必填。</li>
+<li>租户名下全体子用户的合计每机规则数、每机转发端口数、每机设备数以及活跃子用户数上限（<code>tenant_user_limit</code>）均由平台签发给该租户的批发套餐配方承载：<ul>
+<li>新建租户后须先为其签发有效（在服务）的批发套餐，租户才能创建或恢复子用户；配方上的子用户数上限留空或为负表示不限，填 <code>0</code> 不放行任何子用户。</li>
+<li>批发套餐的每机转发端口数上限同时约束新建写入与渲染下发：超额的新手写规则或独立端口链式代理写入被拒；发放、下调、暂停或到期批发套餐不拒绝保存，超额的转发规则与链式代理派生监听在渲染时进入全租户统一让位序列停止下发（在该服务器上已被持有人单人端口上限 <code>forward_port_limit</code> 扣下的规则不占该服务器的租户名额；每台服务器只按自己身上的全部占用判，跨机规则在经过的任一台服务器上让位就整条停发、经过的每台服务器记同一个原因，它在别的服务器上让位照占这台服务器的名额；若某条规则的出口链式代理同在本机同租户序列内且不早于该规则，该规则锚到该链式代理之后、先于出口链式代理让位，其余按自身创建时间与标识排定、后建者先让位；扣发原因为 <code>tenant_forward_port_limit</code> 并点名超限服务器，出口指向该链式代理的转发规则——含成品入口规则、子用户自建规则以及多段路径的中转跳——随之继承），上限抬回或释放该服务器上的其它占用后自动恢复。</li>
+<li>租户子用户的所有监听端口统一从服务器全局端口范围分配并经全局端口防撞。</li>
+</ul>
+</li>
+<li>批发流量按该租户批发<strong>套餐</strong>三层（套餐整体、授权体、服务器共享上限）结算与熔断；任一层用尽后子用户流量被熔断，在该租户详情的「批发套餐」页签追加流量、调高上限或续期，或等批发套餐进入下个账期后自动恢复。</li>
 </ul>
 <h2 id="相关">相关</h2>
 <ul>
+<li><a href="providers.html">上游面板</a></li>
 <li><a href="plan-templates.html">套餐模板</a></li>
 <li><a href="billing.html">计费</a></li>
-<li><a href="federation.html">上游面板与联邦</a></li>
 <li><a href="certificates.html">域名与证书</a></li>
 </ul>
 
@@ -1171,7 +1182,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"租户","level":"4.4","depth":1,"next":{"title":"计费","level":"4.5","depth":1,"path":"console/billing.md","ref":"console/billing.md","articles":[]},"previous":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/tenants.md","mtime":"2026-11-22T14:20:19.529Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"租户","level":"4.4","depth":1,"next":{"title":"计费","level":"4.5","depth":1,"path":"console/billing.md","ref":"console/billing.md","articles":[]},"previous":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/tenants.md","mtime":"2026-12-01T18:07:09.598Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

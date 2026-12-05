@@ -583,7 +583,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.11" data-path="../console/certificates.html">
+        <li class="chapter " data-level="4.11" data-path="../console/providers.html">
+            
+                <a href="../console/providers.html">
+            
+                    
+                    上游面板
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.12" data-path="../console/certificates.html">
             
                 <a href="../console/certificates.html">
             
@@ -596,7 +609,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.12" data-path="../console/logs.html">
+        <li class="chapter " data-level="4.13" data-path="../console/logs.html">
             
                 <a href="../console/logs.html">
             
@@ -609,7 +622,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.13" data-path="../console/settings.html">
+        <li class="chapter " data-level="4.14" data-path="../console/settings.html">
             
                 <a href="../console/settings.html">
             
@@ -622,25 +635,12 @@
             
         </li>
     
-        <li class="chapter " data-level="4.14" data-path="../console/license.html">
+        <li class="chapter " data-level="4.15" data-path="../console/license.html">
             
                 <a href="../console/license.html">
             
                     
                     许可证
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="4.15" data-path="../console/federation.html">
-            
-                <a href="../console/federation.html">
-            
-                    
-                    上游面板与联邦
             
                 </a>
             
@@ -1102,10 +1102,10 @@
 <p>在哪里：网络 › 节点中查看部署；网络 › 线路中查看线路原因。</p>
 </blockquote>
 <h2 id="怎么读">怎么读</h2>
-<p>先分清面板有没有发，再看机器有没有实际承载。<code>withheld_unknown=true</code> 表示面板此刻答不出上一轮发没发，为什么答不出看 <code>withheld_unknown_reason</code>：<code>server_offline</code>（服务器离线）、<code>not_yet_assembled</code>（已连上、这条连接上还没装配）、<code>released_pending_assembly</code>（上一轮被当场可读的判定拿掉、那个判定现已放行、等下一轮装配）、<code>provider_judged</code>（镜像服务器，由上游面板装配与判定）；此时空 <code>withheld_reason</code> 不证明材料正常；只有未知标记为假且扣发原因为空，才表示最近装配已下发。下发成功也不等于应用成功。<code>provider_judged</code> 只在控制台出现：门户的规则逐跳、代理卡片与订阅正文停服行对镜像服务器不显示未知，上游服务器的事由上游面板判。</p>
+<p>先分清面板有没有发（<code>standing.emission</code>），再看机器有没有实际承载（<code>standing.receipt</code>），以及所在服务器的承载平面是否正常（<code>standing.carriage_fault</code>）。<code>standing.emission.state == "unknown"</code> 表示面板此刻答不出上一轮发没发，为什么答不出看 <code>standing.emission.unknown_reason</code>：<code>server_offline</code>（服务器离线）、<code>not_yet_assembled</code>（已连上、这条连接上还没装配）、<code>released_pending_assembly</code>（上一轮被当场可读的判定拿掉、那个判定现已放行、等下一轮装配）；此时空 <code>reason</code> 不证明材料正常；只有 <code>state == "emitted"</code>（且 <code>reason</code> 为空），才表示最近装配已下发。下发成功也不等于应用成功。</p>
 <p>修法栏留空表示该码没有单独的固定修法，不能据此推断“重启即可”。</p>
 <h2 id="扣发原因">扣发原因</h2>
-<p><code>withheld_reason</code> 的 13 个非空值如下。<code>agent_plane_failed</code> 是从机器平面报告派生的例外：面板已发，但承载平面未正常工作。</p>
+<p>部署 <code>standing.emission.reason</code> 的 11 个非空值如下；承载平面故障由 <code>standing.carriage_fault</code> 独立表达，不再混入扣发原因。</p>
 <table>
 <thead>
 <tr>
@@ -1166,24 +1166,14 @@
 <td>推送所需代理内核；若材料也缺失，还须修复材料</td>
 </tr>
 <tr>
-<td><code>tenant_ungranted</code></td>
-<td>该部署服务的租户在服务器上已无授权</td>
-<td>重新授予服务器，不必改部署行</td>
-</tr>
-<tr>
 <td><code>server_disabled</code></td>
-<td>服务器已停用、上游面板撤下或已退役</td>
+<td>服务器已停用或已退役</td>
 <td>重新启用，或用安装命令重新绑定机器</td>
-</tr>
-<tr>
-<td><code>agent_plane_failed</code></td>
-<td>机器报告代理平面未正常工作，监听不存在</td>
-<td>查看服务器平面状态中的具体原因</td>
 </tr>
 </tbody>
 </table>
 <h2 id="应用态">应用态</h2>
-<p><code>applied_state</code> 的五个值描述机器侧结果。空串不在闭集中，表示不适用：例如部署或服务器已停用，或该服务器来自其他面板，本面板不向它推送此部署。</p>
+<p><code>standing.receipt.state</code> 的六个值描述机器侧结果（服务器详情页原始实体板上的 <code>applied_state</code> 闭集为后五个，不含 <code>not_applicable</code>）。</p>
 <table>
 <thead>
 <tr>
@@ -1194,34 +1184,39 @@
 </thead>
 <tbody>
 <tr>
+<td><code>not_applicable</code></td>
+<td>不适用：对象停用或被面板扣发，本面板未向机器推送</td>
+<td></td>
+</tr>
+<tr>
 <td><code>applied</code></td>
 <td>机器报告已应用</td>
 <td></td>
 </tr>
 <tr>
 <td><code>pending</code></td>
-<td>机器仍保留旧配置，当前配置尚未应用</td>
+<td>新一代配置在途尚未确认，或机器仍保留旧配置</td>
 <td></td>
 </tr>
 <tr>
 <td><code>failed</code></td>
-<td>机器报告未正常应用或承载</td>
-<td>查看同一实体的应用原因</td>
+<td>机器报告未正常应用或被确定性拒收</td>
+<td>查看同一实体的 <code>receipt.reason</code> 或 <code>runtime_rejection</code></td>
 </tr>
 <tr>
 <td><code>unknown</code></td>
-<td>没有报告或无法确认，不能视作已应用</td>
+<td>离线、超过在线静默窗口或没有报告，不能视作已应用</td>
 <td></td>
 </tr>
 <tr>
-<td><code>withheld</code></td>
-<td>机器渲染器有意不创建监听，不等于整核失败</td>
-<td>查看同一实体的应用原因</td>
+<td><code>omitted</code></td>
+<td>机器渲染器因无可用用户（<code>no_users</code>）有意不创建入站监听，不等于失败也不等于面板扣发</td>
+<td>查看同一实体的 <code>receipt.reason</code></td>
 </tr>
 </tbody>
 </table>
 <h2 id="应用原因">应用原因</h2>
-<p><code>applied_reason</code> 与应用态取自同一实体报告；空值表示没有原因或没有报告。下表是完整的 22 码词表，其中设备与目标类原因也供其他数据面实体使用，不表示每种部署都会遇到全部原因。</p>
+<p><code>standing.receipt.reason</code> 与回执态取自同一实体报告；空值表示没有原因或没有报告。下表是完整的 22 码词表，其中设备与目标类原因也供其他数据面实体使用，不表示每种部署都会遇到全部原因。</p>
 <table>
 <thead>
 <tr>
@@ -1481,7 +1476,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"状态与原因码","level":"6.4","depth":1,"next":{"title":"端口与网络要求","level":"6.5","depth":1,"path":"reference/network-requirements.md","ref":"reference/network-requirements.md","articles":[]},"previous":{"title":"能力位","level":"6.3","depth":1,"path":"reference/access-mask.md","ref":"reference/access-mask.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/states.md","mtime":"2026-11-22T14:20:19.532Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"状态与原因码","level":"6.4","depth":1,"next":{"title":"端口与网络要求","level":"6.5","depth":1,"path":"reference/network-requirements.md","ref":"reference/network-requirements.md","articles":[]},"previous":{"title":"能力位","level":"6.3","depth":1,"path":"reference/access-mask.md","ref":"reference/access-mask.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/states.md","mtime":"2026-12-01T18:07:09.598Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

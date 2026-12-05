@@ -583,7 +583,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.11" data-path="../../console/certificates.html">
+        <li class="chapter " data-level="4.11" data-path="../../console/providers.html">
+            
+                <a href="../../console/providers.html">
+            
+                    
+                    上游面板
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.12" data-path="../../console/certificates.html">
             
                 <a href="../../console/certificates.html">
             
@@ -596,7 +609,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.12" data-path="../../console/logs.html">
+        <li class="chapter " data-level="4.13" data-path="../../console/logs.html">
             
                 <a href="../../console/logs.html">
             
@@ -609,7 +622,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.13" data-path="../../console/settings.html">
+        <li class="chapter " data-level="4.14" data-path="../../console/settings.html">
             
                 <a href="../../console/settings.html">
             
@@ -622,25 +635,12 @@
             
         </li>
     
-        <li class="chapter " data-level="4.14" data-path="../../console/license.html">
+        <li class="chapter " data-level="4.15" data-path="../../console/license.html">
             
                 <a href="../../console/license.html">
             
                     
                     许可证
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="4.15" data-path="../../console/federation.html">
-            
-                <a href="../../console/federation.html">
-            
-                    
-                    上游面板与联邦
             
                 </a>
             
@@ -1188,6 +1188,8 @@
 <ul>
 <li>参数不是任意键值容器：未被对应协议读取的键会被拒绝，代理内核专属字段也不能移到其他代理内核。</li>
 <li><code>fanout</code>、<code>port_count</code>、<code>tls_per_node</code> 的准入来自协议特性，不属于各子页逐项列出的普通参数；按端口扇出、端口数量和逐服务器证书只在相应特性存在时可用。</li>
+<li>按端口扇出的协议配置按 <code>port_count</code> 在全面板共用端口空间：<code>port_count</code> 相同的共用一个空间，每位获授权的用户在其中占一个端口，平台管理员默认占一个。获授权的用户多于 <code>port_count</code> 时，写入以「端口空间已满」被拒。一位用户坐进几个 <code>port_count</code> 不同的空间时，各空间里的端口由同一个取值推出：<code>port_count</code> 有公因子，或各空间都接近坐满时，即使各空间都还有空位也可能放不下这位用户，写入同样被拒，并点名这些空间与各自剩余的空位。撤回这位用户对其中部分服务器的授权、只留一个空间即可放下，别的用户端口不变；把这些协议配置改成同一个 <code>port_count</code>，它们就并成一个空间，这位用户在其中只占一个端口，但改动的协议配置上已落座用户的端口会重新分配，同一空间里原有的用户与他们撞上时也可能换端口。</li>
+<li>按端口扇出时，每位用户在端口数量划出的范围里各占一个端口；两位用户撞上同一个端口时，创建较晚的那位换到空位。所以调整端口数量，或让一位创建较早的用户开始使用同样端口数量的扇出协议（给他开通或扩大套餐，下游面板委托来的用户也算），都可能让别的用户换端口：本面板的用户重新拉一次订阅（或在门户节点页重新复制分享链接）即拿到新端口，下游面板的用户要等下游面板下一次目录同步，见<a href="../../console/providers.html">上游面板</a>。</li>
 <li>没有 TLS 层不等于协议都没有自身加密；SOCKS5 本身不加密，其他协议的限制分别见子页。</li>
 </ul>
 <h2 id="相关">相关</h2>
@@ -1238,7 +1240,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"协议配置字段","level":"6.1","depth":1,"next":{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},"previous":{"title":"账户","level":"5.8","depth":1,"path":"portal/account.md","ref":"portal/account.md","articles":[]},"articles":[{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},{"title":"Shadowsocks","level":"6.1.2","depth":2,"path":"reference/protocols/shadowsocks.md","ref":"reference/protocols/shadowsocks.md","articles":[]},{"title":"Snell v5","level":"6.1.3","depth":2,"path":"reference/protocols/snell-v5.md","ref":"reference/protocols/snell-v5.md","articles":[]},{"title":"Snell v6","level":"6.1.4","depth":2,"path":"reference/protocols/snell-v6.md","ref":"reference/protocols/snell-v6.md","articles":[]},{"title":"mieru","level":"6.1.5","depth":2,"path":"reference/protocols/mieru.md","ref":"reference/protocols/mieru.md","articles":[]},{"title":"AnyTLS","level":"6.1.6","depth":2,"path":"reference/protocols/anytls.md","ref":"reference/protocols/anytls.md","articles":[]},{"title":"NaiveProxy","level":"6.1.7","depth":2,"path":"reference/protocols/naive.md","ref":"reference/protocols/naive.md","articles":[]},{"title":"SOCKS5","level":"6.1.8","depth":2,"path":"reference/protocols/socks5.md","ref":"reference/protocols/socks5.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/protocols/index.md","mtime":"2026-11-22T14:20:19.532Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"协议配置字段","level":"6.1","depth":1,"next":{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},"previous":{"title":"账户","level":"5.8","depth":1,"path":"portal/account.md","ref":"portal/account.md","articles":[]},"articles":[{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},{"title":"Shadowsocks","level":"6.1.2","depth":2,"path":"reference/protocols/shadowsocks.md","ref":"reference/protocols/shadowsocks.md","articles":[]},{"title":"Snell v5","level":"6.1.3","depth":2,"path":"reference/protocols/snell-v5.md","ref":"reference/protocols/snell-v5.md","articles":[]},{"title":"Snell v6","level":"6.1.4","depth":2,"path":"reference/protocols/snell-v6.md","ref":"reference/protocols/snell-v6.md","articles":[]},{"title":"mieru","level":"6.1.5","depth":2,"path":"reference/protocols/mieru.md","ref":"reference/protocols/mieru.md","articles":[]},{"title":"AnyTLS","level":"6.1.6","depth":2,"path":"reference/protocols/anytls.md","ref":"reference/protocols/anytls.md","articles":[]},{"title":"NaiveProxy","level":"6.1.7","depth":2,"path":"reference/protocols/naive.md","ref":"reference/protocols/naive.md","articles":[]},{"title":"SOCKS5","level":"6.1.8","depth":2,"path":"reference/protocols/socks5.md","ref":"reference/protocols/socks5.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/protocols/index.md","mtime":"2026-12-03T20:36:16.076Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

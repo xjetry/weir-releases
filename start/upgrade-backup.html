@@ -583,7 +583,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.11" data-path="../console/certificates.html">
+        <li class="chapter " data-level="4.11" data-path="../console/providers.html">
+            
+                <a href="../console/providers.html">
+            
+                    
+                    上游面板
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.12" data-path="../console/certificates.html">
             
                 <a href="../console/certificates.html">
             
@@ -596,7 +609,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.12" data-path="../console/logs.html">
+        <li class="chapter " data-level="4.13" data-path="../console/logs.html">
             
                 <a href="../console/logs.html">
             
@@ -609,7 +622,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.13" data-path="../console/settings.html">
+        <li class="chapter " data-level="4.14" data-path="../console/settings.html">
             
                 <a href="../console/settings.html">
             
@@ -622,25 +635,12 @@
             
         </li>
     
-        <li class="chapter " data-level="4.14" data-path="../console/license.html">
+        <li class="chapter " data-level="4.15" data-path="../console/license.html">
             
                 <a href="../console/license.html">
             
                     
                     许可证
-            
-                </a>
-            
-
-            
-        </li>
-    
-        <li class="chapter " data-level="4.15" data-path="../console/federation.html">
-            
-                <a href="../console/federation.html">
-            
-                    
-                    上游面板与联邦
             
                 </a>
             
@@ -1104,10 +1104,11 @@
 <h2 id="升级与保留数据">升级与保留数据</h2>
 <ul>
 <li>升级前先导出备份，并核对目标发布的升级前提；旧库不一定能直接升到任意版本，数据库比程序新时也不能直接降级打开。</li>
-<li>从 schema 103 的发布起，面板承载落后目标发布不超过 10 个 schema 版本、且不早于 schema 99 的库：schema 99 及以后的库可以直接升，窗口要到 schema 109 的发布才满 10 格。更老的库启动会被拒绝，并提示先用哪个 schema 版本区间内的中间发布升一次；按发布说明里的「schema N」挑区间里最新的那个中间发布先升，再升到目标发布。schema 95 的发布（v1.0.3-dev.24）及更早的发布能把任何更老的库一次带到自己的版本；schema 96 到 102 的发布（v1.0.3-dev.25 到 v1.0.3-dev.37）只承载落后自己不超过 3 个版本的库。备份归档导入受同样限制，先在中间发布上导入并启动，再导出给目标发布。</li>
+<li>从 schema 103 的发布起，面板承载落后目标发布不超过 15 个 schema 版本、且不早于 schema 99 的库：schema 114 的发布承载 schema 99 及以后，v1.0.3-dev.35 及以后的发布建的库都能直接升上去；schema 115 起满 15 格并随版本号前移（例如 schema 115 承载 schema 100 及以后）。更老的库启动会被拒绝，并提示先用哪个 schema 版本区间内的中间发布升一次；按发布说明里的「schema N」挑区间里最新的那个中间发布先升，再升到目标发布。schema 95 的发布（v1.0.3-dev.24）及更早的发布能把任何更老的库一次带到自己的版本；schema 96 到 102 的发布（v1.0.3-dev.25 到 v1.0.3-dev.39）只承载落后自己不超过 3 个版本的库。备份归档导入受同样限制，先在中间发布上导入并启动，再导出给目标发布。</li>
 <li>在面板版本区域点击「检查更新」，确认目标后点击「立即更新」。面板会替换自身、同步 agent 程序产物并重启；服务器上的 agent 程序仍须到服务器列表单独推送。若产物同步失败，先补齐再推送，避免机器拿到旧版本。</li>
 <li>备份与迁移区域的「导出备份归档」下载数据库快照、证书颁发机构口令与 <code>panel.conf</code> 参考副本；归档等同面板全部机密，必须按私钥保管和传输。</li>
 <li>恢复时，在目标机安装同版本面板并停止服务，再执行 <code>weir-panel backup import 归档文件</code>；配置副本是迁移参考，不应把旧机监听地址直接视为新机可用地址。</li>
+<li>连着上游面板的面板从较早的备份恢复后，备份之后对委托转发规则做的修改不会保留：上游的规则会被改回备份里的样子，期间短暂停止转发；备份之后改过中转跳服务器地址的规则，恢复后在编辑表单里明确选一次服务器地址并保存，见<a href="../console/providers.html#注意">上游面板</a>。</li>
 <li>换机迁移已激活许可时，旧安装停用后保存迁移码，在替代安装兑换；备份里的旧许可身份不会使已停用的激活重新有效，迁移码也不要放进备份说明或公开记录。</li>
 </ul>
 <p>相关：<a href="../console/settings.html">设置</a>、<a href="../console/license.html">许可</a>。</p>
@@ -1159,7 +1160,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"升级与备份","level":"2.6","depth":1,"next":{"title":"服务器、节点、线路","level":"3.1","depth":1,"path":"concepts/server-proxy-endpoint-route.md","ref":"concepts/server-proxy-endpoint-route.md","articles":[]},"previous":{"title":"我是用户：从订阅到连上","level":"2.5","depth":1,"path":"start/for-users.md","ref":"start/for-users.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.42"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"start/upgrade-backup.md","mtime":"2026-11-22T14:20:19.533Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-11-22T16:45:57.996Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"升级与备份","level":"2.6","depth":1,"next":{"title":"服务器、节点、线路","level":"3.1","depth":1,"path":"concepts/server-proxy-endpoint-route.md","ref":"concepts/server-proxy-endpoint-route.md","articles":[]},"previous":{"title":"我是用户：从订阅到连上","level":"2.5","depth":1,"path":"start/for-users.md","ref":"start/for-users.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"start/upgrade-backup.md","mtime":"2026-12-05T16:01:49.670Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
