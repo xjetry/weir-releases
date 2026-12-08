@@ -1103,10 +1103,16 @@
 </blockquote>
 <ul>
 <li>规则集页签维护共享规则集，来源可以远端拉取或手工编辑；远端源保留快照，上游故障时继续提供上次内容。</li>
+<li>来源格式可以是 Surge、mihomo / Clash、sing-box（JSON 或二进制 <code>.srs</code>）、Quantumult X、Loon，或每行一个域名 / 地址的纯列表；格式留空时按正文自动识别。mihomo 域名行为里不带前缀的条目按完整域名匹配，<code>+.</code> 开头才包含子域名；纯列表里的域名一律包含子域名。表达不了的条目在预览里列为跳过。</li>
+<li>每个规则集按客户端各有一个分发地址：Surge 用 <code>.list</code>，mihomo 用 <code>.yaml</code>，sing-box 用 <code>.json</code>，Quantumult X 用 <code>.qx.list</code>，Loon 用 <code>.loon.list</code>。地址列在规则集行下与编辑页侧栏。</li>
+<li>新装面板预置一批共享规则集（广告拦截、局域网、Claude、AI、常用服务、国内直连等），来源引用 GitHub 上的公开规则仓库，没有内置副本：面板要能访问 GitHub，首次拉取成功前这些规则集是空的。预置规则集删除后不再补回；以后的版本新增的预置会在升级后补上。默认方案模板引用除国内直连与 Claude 外的全部预置：Claude 的内容已包含在 AI 里，单独列出是给只分流 Claude 的方案用。</li>
+<li>除默认模板外，面板还预置两个方案模板：「国内直连国际代理」把局域网与国内直连交给直连，其余交给「代理」策略组；「Claude 分流」把 Claude 交给「Claude」策略组，其余直连。它们的策略组不带成员，由使用的人填：建一个同名策略组放进节点，直接选用和从模板新建都会用上它。它们引用的预置规则集（国内直连、Claude）不在时不建。预置模板删除后不再补回；以后的版本新增的预置模板会在升级后补上。</li>
 <li>有序来源的同类型、同值规则按先到先留去重，再按规则类型的精确程度稳定排序；来源顺序并不等于最终全部匹配顺序。编辑页的合并预览列出各客户端不能表达而跳过的规则。</li>
-<li>方案模板页签维护名称、备注、兜底、内嵌规则集、策略组与规则，可用表单或源码编辑。规则自上而下匹配，目标指向策略组或内置出口；一条都不命中时交给兜底指定的目标。</li>
+<li>方案模板页签维护名称、备注、兜底、内嵌规则集、策略组与规则，可用表单或源码编辑。规则自上而下匹配，目标指向策略组或内置出口；一条都不命中时交给兜底指定的目标。手写规则勾选前置时排在所有规则集之前，不勾选时排在所有规则集之后、兜底之前，不按它在列表里的位置夹在规则集之间。</li>
+<li>用户复制共享规则集时，复制时的合并内容作为快照写入对象存储（<a href="settings.html">设置</a>里的 R2 规则集分发），成为用户私有规则集的来源；未配置对象存储时用户不能复制。删除这个私有规则集时快照对象一并删除。</li>
 <li>规则集与模板各有公开位和授权名单；私有且未授权的用户看不到。模板实例化后，内嵌内容与策略组成为用户私有副本，共享规则集引用仍跟随更新。</li>
-<li>停用模板后不再出现在用户模板清单，删除模板不影响已经实例化的方案。共享规则集被方案或模板引用时不能删除；修改后检查分发状态，不把保存当作客户端已更新。</li>
+<li>用户也可以在订阅页把可见的模板当作内置方案直接选用，这时订阅按模板当前内容渲染；模板里的策略组，用户自己有同名策略组时成员与类型用用户的，规则与兜底仍按模板。模板的内嵌规则集与外部规则地址由模板自己托管成规则集，有各自的分发地址，不出现在规则集页签；保存模板时原地更新它们，地址不变，模板里删掉的随之删除。</li>
+<li>停用模板后不再出现在用户模板清单，直接选用它的订阅链接随之失效；删除模板一并删除它托管的规则集，不影响已经实例化的方案。共享规则集被方案或模板引用时不能删除；修改后检查分发状态，不把保存当作客户端已更新。</li>
 </ul>
 <h2 id="相关">相关</h2>
 <ul>
@@ -1156,7 +1162,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"分流","level":"4.10","depth":1,"next":{"title":"上游面板","level":"4.11","depth":1,"path":"console/providers.md","ref":"console/providers.md","articles":[]},"previous":{"title":"隧道","level":"4.9","depth":1,"path":"console/tunnels.md","ref":"console/tunnels.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.43"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/orchestration.md","mtime":"2026-11-25T14:14:22.846Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-05T22:15:04.221Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"分流","level":"4.10","depth":1,"next":{"title":"上游面板","level":"4.11","depth":1,"path":"console/providers.md","ref":"console/providers.md","articles":[]},"previous":{"title":"隧道","level":"4.9","depth":1,"path":"console/tunnels.md","ref":"console/tunnels.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.44"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/orchestration.md","mtime":"2026-12-07T03:46:35.504Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-08T03:06:13.112Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
