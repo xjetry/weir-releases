@@ -1185,12 +1185,12 @@
 </table>
 <h3 id="授权体不是机器别名">授权体不是机器别名</h3>
 <p>配方可指向服务器代理、成品节点、公共节点、单服务器线路，以及组合线路和隧道线路。服务器代理卖的是机器可售协议面，单服务器线路卖的是它作为转发一跳的身份。两者可共用机器标识，但授权和计费不同。</p>
-<p>组合线路与隧道线路在编辑器中归入同一个授权类别，仍是不同授权体。整册纳入展开出的授权体未必有逐条配方行，所以要看实际授权体清单，不能靠条目数量推断用户到底拿到了什么。</p>
+<p>组合线路与隧道线路是两个授权类别，各有一行范围；把其中一类设为「全部」不会带上另一类。整册纳入展开出的授权体未必有逐条配方行，所以要看实际授权体清单，不能靠条目数量推断用户到底拿到了什么。</p>
 <h3 id="模板与套餐怎样联动">模板与套餐怎样联动</h3>
 <p>模板是可复用配方，套餐属于具体用户或租户（批发套餐）。选择「跟随模板」时，两者使用同一配方，模板变化影响跟随套餐；跟随期间不能直接改套餐形状，须先脱钩。选择「按模板填入」则复制形状和六个上限，之后独立编辑。自定义套餐也能按模板填入，但不会因此替换名称、账期和有效期。</p>
 <h3 id="三层上限与两层倍率">三层上限与两层倍率</h3>
 <p>套餐约束整体计费流量，授权体上限约束复合对象，服务器上限约束该机器上共用的实际流量。任一相关层耗尽都可能阻止连接，不能只看套餐总剩余量。</p>
-<p>例如授权体倍率为 <code>2</code>、套餐倍率为 <code>1.5</code>，对应流量的计费倍率为 <code>3</code>；服务器上限仍按实际流量约束，不拿这两个系数替代它的口径。公共节点不计量，不能把不计量解释成用量暂时为零。</p>
+<p>例如授权体倍率为 <code>2</code>、套餐倍率为 <code>1.5</code>，对应流量的计费倍率为 <code>3</code>；服务器上限仍按实际流量约束，不拿这两个系数替代它的口径（入口之后共用的<strong>成品节点</strong>在入口之后的服务器上没有按人实测流量，服务器上限改按入口流量估算计入，见<a href="../console/proxy-endpoints/products.html#计费与估算">成品节点 › 计费与估算</a>）。公共节点不计量，不能把不计量解释成用量暂时为零。</p>
 <h2 id="注意">注意</h2>
 <ul>
 <li>套餐时间窗有效不等于正在放行；属主用户或租户被停用时，套餐也不能兑现。生命周期拒因与额度耗尽是两组独立信息。</li>
@@ -1248,7 +1248,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"用户、套餐与授权体","level":"3.5","depth":1,"next":{"title":"订阅与客户端","level":"3.6","depth":1,"path":"concepts/subscription.md","ref":"concepts/subscription.md","articles":[]},"previous":{"title":"面板与机器两个平面","level":"3.4","depth":1,"path":"concepts/two-planes.md","ref":"concepts/two-planes.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.48"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"concepts/users-plans.md","mtime":"2026-12-09T20:29:21.214Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-10T06:14:16.572Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"用户、套餐与授权体","level":"3.5","depth":1,"next":{"title":"订阅与客户端","level":"3.6","depth":1,"path":"concepts/subscription.md","ref":"concepts/subscription.md","articles":[]},"previous":{"title":"面板与机器两个平面","level":"3.4","depth":1,"path":"concepts/two-planes.md","ref":"concepts/two-planes.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.55"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"concepts/users-plans.md","mtime":"2026-12-18T00:47:15.783Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-18T20:25:28.719Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

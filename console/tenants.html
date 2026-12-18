@@ -1109,7 +1109,7 @@
 </ul>
 <p>点<strong>租户</strong>名进详情，非默认租户详情页有概览、批发套餐、<strong>计费</strong>三个页签：</p>
 <ul>
-<li>概览：名称、类型、起算与有效期；本地<strong>租户</strong>包含登录域名与<strong>证书</strong>绑定，联邦模式<strong>租户</strong>不配置登录域名与<strong>证书</strong>，改为展示最近接入时间，并在下方管理<strong>联邦令牌</strong>（签发时明文仅显示一次，可随时吊销；命令行对应 <code>weirctl call AdminService/CreateFederationToken</code>、<code>AdminService/ListFederationTokens</code>、<code>AdminService/RevokeFederationToken</code>，写法见<a href="providers.html#命令行调用">上游面板 › 命令行调用</a>）及查看只读的「委托子用户」表（展示自动生成的名称、已准入服务器、已准入成品节点、建立时间、最近变更与「已用 / 上限」占用；命令行对应 <code>weirctl call AdminService/ListTenantDelegatedUsers</code>）。委托子用户不出现在用户主清单中，且不可经用户管理写口手工修改或登录门户。</li>
+<li>概览：名称、类型、起算与有效期；本地<strong>租户</strong>包含登录域名与<strong>证书</strong>绑定，联邦模式<strong>租户</strong>不配置登录域名与<strong>证书</strong>，改为展示最近接入时间，并在下方管理<strong>联邦令牌</strong>（签发时明文仅显示一次，可随时吊销；命令行对应 <code>weirctl call AdminService/CreateFederationToken</code>、<code>AdminService/ListFederationTokens</code>、<code>AdminService/RevokeFederationToken</code>，写法见<a href="providers.html#命令行调用">上游面板 › 命令行调用</a>）及查看只读的「委托子用户」表（展示自动生成的名称、标识、已准入服务器、已准入成品节点、建立时间、最近变更与「已用 / 上限」占用；命令行对应 <code>weirctl call AdminService/ListTenantDelegatedUsers</code>）。委托子用户不出现在用户主清单中，且不可经用户管理写口手工修改或登录门户。</li>
 <li>批发套餐：签发、编辑、续期、追加流量、调账、合并该租户的批发<strong>套餐</strong>以及定向报价单；统一决定该租户可售的授权体集合与能力位上界，并承载租户聚合的每机规则数、每机转发端口数、每机设备数与活跃子用户数上限；获授服务器代理后，该服务器上全部可售公开部署均对子用户开放；获授<strong>成品节点</strong>即可把整件成品零售给子用户，不必另行获授它线路段与落地所在的<strong>服务器</strong>。联邦模式<strong>租户</strong>的批发<strong>套餐</strong>仅可包含本面板自有资源，不可再转授从更上游同步来的镜像项。</li>
 <li><strong>计费</strong>：批发计费流水（该租户批发套餐的已结算账期）。</li>
 </ul>
@@ -1121,6 +1121,27 @@
 <li>在用户详情的「线路」页签及规则详情页（<code>/routes/forward/&lt;规则 ID&gt;</code>）中，租户管理员可代名下终端子用户查看、新建、编辑、启停、恢复、探测与删除转发规则，并可在规则表单链尾代该子用户粘贴添加外部代理落地地址；启用或恢复因端口被占受阻时，可在弹窗内当场指定新入口端口或让系统重抽空闲端口一次完成。所有写入同时校验子用户零售套餐准入、租户批发包络与租户聚合上限，拒因与规则详情按租户受众裁剪，不暴露未直授的内部物理服务器或服务器上的占用进程。</li>
 <li>在用户详情页中，租户管理员可代本租户终端子用户管理「隧道设备」（列表、新建、改名、启停、删除与就绪身份的 <code>.conf</code> 配置下载）并在「安全」页签轮换用户凭据、<strong>成品节点</strong>实例凭据与自建链式代理凭据；受限于子用户零售套餐、租户批发包络与租户聚合设备上限，且对本租户终端子用户以外的账号或对象均按不存在处理。</li>
 </ul>
+<h2 id="联邦租户与入口之后共用的成品节点">联邦租户与入口之后共用的成品节点</h2>
+<p>联邦模式<strong>租户</strong>的批发<strong>套餐</strong>里可以有入口之后共用的<strong>成品节点</strong>，下游面板的用户经委托取得它：每位委托子用户有自己的实例、入口端口与凭据，入口之后的线路与本面板的其他用户共用同一条。</p>
+<ul>
+<li>可委托要同时满足：下游面板也升到带这项功能的版本（拉目录时声明认得共用，本面板确认）；这家<strong>租户</strong>的批发套餐里卖这件成品的那一份不带限速；成品本身满足委托的一般条件。旧版本的下游面板看到这件成品不可委托，见<a href="providers.html#版本组合">上游面板 › 版本组合</a>。</li>
+<li>这家租户已有委托子用户持有共用成品时，给它的批发套餐加限速会被拒，点名这家租户。别的租户不受影响。</li>
+<li>每位委托子用户能不能共用由下游面板判定后随同步报来；本面板只让下游确认过的委托子用户持有共用成品。「委托子用户」表不显示谁已确认，会挡住切换的人由切换确认框点名。</li>
+</ul>
+<h3 id="切换已委托成品的共享方式">切换已委托成品的共享方式</h3>
+<ul>
+<li>切成共用：这件成品的全部委托持有人都要已由各自的下游面板确认可以共用，包括同一联邦租户下不同下游面板的委托子用户，以及已准入、暂时没有实例的委托子用户。缺一位就整件不切，成品保持独占；确认框与提交都点名其中一位委托子用户与所属租户（「下游面板没有确认用户「…」（租户 …）可以共用入口之后的线路」），一次只点名一位，处理完再预检。</li>
+<li>在这个联邦租户详情的「委托子用户」表里按点名的名称复制标识，把标识、租户名与这件成品告诉下游运营者（下游平台管理员按标识能直接搜到对应的本地用户），由下游去掉那位用户套餐或批发的限速，或把这件成品从他的套餐里去掉；下游面板还是旧版本时要先升级。</li>
+<li>预检之后有委托持有人撤回了确认，再提交同样整件拒绝，点名这位委托子用户。</li>
+<li>切换成功后，委托持有人的实例、入口地址与端口、凭据都不变，下游只重拉目录，用户的订阅不变。</li>
+<li>切回独占：入口之后的每台<strong>服务器</strong>要为每位持有人（含委托子用户）补回一个端口，任一台空闲端口不够就整件不切，逐台列出缺口。</li>
+</ul>
+<h3 id="每机转发端口数上限与共用线路">每机转发端口数上限与共用线路</h3>
+<ul>
+<li>设了每机转发端口数上限时，入口之后共用的成品在入口之后的每台服务器上为每位持有人各算这家租户的一个名额，虽然那里只占一个共用端口。委托子用户新开通共用成品按这个口径核，超出时按「别的用户占着名额」或「这位用户自己就放不下」两种拒绝回给下游。</li>
+<li>调低上限后，只在入口之后某台服务器上超出的，同样按后到先让位停发那位委托子用户的这件成品，扣发原因 <code>tenant_forward_port_limit</code>；调高或释放占用后恢复。</li>
+<li>入口之后的共用线路停了（线路上的服务器停用、服务器之间的互联停用、中转服务器的 agent 不支持按来源放行），这件成品的全部委托持有人与本面板的持有人一起不交付，恢复后一起恢复。下游只读到「线路暂时不可用」，看不到是哪台服务器。</li>
+</ul>
 <h2 id="注意">注意</h2>
 <ul>
 <li>本地<strong>租户</strong>靠域名把请求路由到它自己的登录面，所以域名必填。</li>
@@ -1131,6 +1152,7 @@
 </ul>
 </li>
 <li>批发流量按该租户批发<strong>套餐</strong>三层（套餐整体、授权体、服务器共享上限）结算与熔断；任一层用尽后子用户流量被熔断，在该租户详情的「批发套餐」页签追加流量、调高上限或续期，或等批发套餐进入下个账期后自动恢复。</li>
+<li>本地<strong>租户</strong>的批发<strong>套餐</strong>带限速时，名下子用户不合资格使用入口之后共用的<strong>成品节点</strong>（按名字授予时写入被拒，经「全部成品」范围持有时按件暂不提供）；批发<strong>套餐</strong>的每机转发端口数上限对本地<strong>租户</strong>同样在入口之后的每台<strong>服务器</strong>上为每位持有人各算一个名额，见<a href="proxy-endpoints/products.html#入口之后的线路由全部用户共用">成品节点 › 入口之后的线路由全部用户共用</a>。</li>
 </ul>
 <h2 id="相关">相关</h2>
 <ul>
@@ -1182,7 +1204,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"租户","level":"4.4","depth":1,"next":{"title":"计费","level":"4.5","depth":1,"path":"console/billing.md","ref":"console/billing.md","articles":[]},"previous":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.48"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/tenants.md","mtime":"2026-12-09T20:29:21.217Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-10T06:14:16.572Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"租户","level":"4.4","depth":1,"next":{"title":"计费","level":"4.5","depth":1,"path":"console/billing.md","ref":"console/billing.md","articles":[]},"previous":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.55"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/tenants.md","mtime":"2026-12-18T00:47:15.784Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-18T20:25:28.719Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

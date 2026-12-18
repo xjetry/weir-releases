@@ -1181,11 +1181,34 @@
 <li>日志级别：与核配置共用所选核，可改这个核的日志级别，默认 <code>warn</code>。保存后该核会重启，存量连接瞬断；可在上方核日志观察效果。</li>
 <li>日志与配置不在面板留存；服务器离线时三个分区都会提示，不能拉取日志、拉取配置或保存日志级别。</li>
 </ul>
-<p>授权页签的「已用 / 上限」显示该套餐在本服务器本账期的实际流量，以及该套餐对本服务器的上限；没有服务器上限时显示 ∞，没有本服务器用量时显示 0 B。进度条按这两个数计算，下方「套餐」一行保留套餐整体的计费用量与上限。</p>
+<p>授权页签的「已用 / 上限」显示该套餐在本服务器本账期的实际流量（本服务器处于入口之后共用的<strong>成品节点</strong>入口之后时，包含按入口流量估算的部分，见<a href="../proxy-endpoints/products.html#计费与估算">成品节点 › 计费与估算</a>），以及该套餐对本服务器的上限；没有服务器上限时显示 ∞，没有本服务器用量时显示 0 B。进度条按这两个数计算，下方「套餐」一行保留套餐整体的计费用量与上限。</p>
+<h2 id="关闭服务器-ipv6">关闭服务器 IPv6</h2>
+<blockquote>
+<p>在哪里：网络 › 服务器 › 服务器详情 › 配置</p>
+</blockquote>
+<ul>
+<li>配置页的「关闭服务器 IPv6」只管这台<strong>服务器</strong>本身：关闭后面板不再把它当作可经 IPv6 连到的<strong>服务器</strong>，不影响任何协议配置的出站地址族。</li>
+<li>系统关闭 IPv6 时会清掉网卡上的 IPv6 地址。重新打开后，agent 按关闭前的记录放回静态配置的地址与路由。</li>
+<li>放不回时，或 IPv6 是在 agent 开始记录之前由面板关上的、打开后网卡上没有全局 IPv6 地址，概览「数据面」会出现「服务器的 IPv6 地址未恢复」告警，需在<strong>服务器</strong>上重放网络配置或重启<strong>服务器</strong>。</li>
+<li>不再需要放回那些地址（包括这台<strong>服务器</strong>本来就没有 IPv6）时，在面板上关闭再打开一次即可消除这条告警。不是由面板关上的 IPv6 不会出现这条告警。</li>
+</ul>
+<h2 id="危险区">危险区</h2>
+<blockquote>
+<p>在哪里：网络 › 服务器 › 服务器详情 › 危险区</p>
+</blockquote>
+<ul>
+<li>停用只停下发、凭据留着；解绑只解开这一行与机器的绑定，下发与拓扑留着；删除带走拓扑。三者不是同一个动作。</li>
+<li>解绑后这一行的部署、规则跳、隧道、出口路径与账本原地不动，等下一台机器用为它签发的安装命令入网时整套恢复。解绑用于机器下线、换机，或怀疑机器密钥泄漏。</li>
+<li>卸载代理内核前，面板先检查这台机器是否仍有部署或出口路径使用该内核，停用的配置也算；仍在使用时拒绝卸载。卸载后用户态转发的连接按交接保留。</li>
+<li>卸载 agent 之后，面板在那台机器上没有任何抓手：它只经 agent 自己发起的连接到达机器，所以「命令」页的推送到不了，重装只能由机器那头执行一条新的安装命令。接入令牌是一次性的（只存哈希，首次入网即花掉），原先那条安装命令不能再用，要到概览的「接入令牌」重新生成一条。</li>
+<li><strong>服务器</strong>离线收不到卸载命令时，可在机器上以 root 执行 <code>/opt/weir-agent/weir-agent uninstall</code>。</li>
+</ul>
 <h2 id="注意">注意</h2>
 <ul>
 <li>在线只证明机器仍在回应，不证明每个监听都能用。已应用代数非零且等于推送代数后，还要看收敛代数与平面报告。</li>
-<li>端口剩余量直接读 <code>free</code>，不能用 <code>total - used</code> 计算：范围外占用与范围内保留端口的计数口径不同。</li>
+<li>停用不断开机器与面板的连接：列表里「在线」与「停用」可以同时出现。停用后面板给这台机器下发空配置，它上面的节点、转发与隧道都撤下，撤下之前的用量照常结算；这台服务器上的对象读「未生效 · 服务器已停用」，以它为段出口的隧道读「段出口服务器已停用」，隧道上的规则与端口转发随之停下；别的服务器不再把流量转给它。证书续期与 agent 升级照常。重新启用后按当前配置重新下发，上面这些对象自动恢复。门户与下游面板只把在服务的机器读作在线，停用的服务器在那里读离线。</li>
+<li>停用确认框按类列出随之停下的对象：节点、组合线路、经过它的转发规则与链式代理、互联、入口在它上面或以它为段出口的隧道，以及这些隧道上的端口转发和前接它上面节点的隧道端口转发。</li>
+<li>端口剩余量直接读 <code>free</code>，不能用 <code>total - used</code> 计算：范围外占用与范围内保留端口的计数口径不同。入口之后共用的<strong>成品节点</strong>在入口服务器为每位持有人各占一个端口，入口之后的每台服务器只占一个共用端口；将其切回独占时，入口之后的每台服务器须有足够空闲端口，见<a href="../proxy-endpoints/products.html#入口之后的线路由全部用户共用">成品节点 › 入口之后的线路由全部用户共用</a>。</li>
 <li>清零流量只清这台服务器的控制台展示，不改变用户计费和套餐已用。</li>
 <li>解绑保留服务器行及全部引用；删除移除这台服务器上的部署，并带走依赖它的对象：包含它的组合线路与经过它的转发规则整条删除（组合里的其他服务器保留），出口经这些规则派生的链式代理的转发规则也一并删除（专属直配规则也在内，预检里写明经的是哪条规则），建在它上面的成品节点、落在它上面的隧道端口转发一并删除，出口经过它的隧道被停用，重新指定出口后才能再启用。两者不是同一个动作。</li>
 <li>删除预检逐项列出上面这些对象，输入服务器名称即确认全部，不必先逐个解除。服务器离线时，预检给出的就是强制删除的计划，并写明未上报的在途用量会丢失、记一条用量缺口审计；在线但执行时用量结清没完成的，对话框换成这份计划，核对后再确认一次，名称不必重新输入。</li>
@@ -1240,7 +1263,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"服务器","level":"4.6","depth":1,"next":{"title":"接入与安装命令","level":"4.6.1","depth":2,"path":"console/servers/enroll.md","ref":"console/servers/enroll.md","articles":[]},"previous":{"title":"计费","level":"4.5","depth":1,"path":"console/billing.md","ref":"console/billing.md","articles":[]},"articles":[{"title":"接入与安装命令","level":"4.6.1","depth":2,"path":"console/servers/enroll.md","ref":"console/servers/enroll.md","articles":[]},{"title":"地址与域名","level":"4.6.2","depth":2,"path":"console/servers/addresses.md","ref":"console/servers/addresses.md","articles":[]},{"title":"能力位","level":"4.6.3","depth":2,"path":"console/servers/access-mask.md","ref":"console/servers/access-mask.md","articles":[]},{"title":"批量操作","level":"4.6.4","depth":2,"path":"console/servers/bulk.md","ref":"console/servers/bulk.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.48"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/servers/index.md","mtime":"2026-12-09T20:29:21.217Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-10T06:14:16.572Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"服务器","level":"4.6","depth":1,"next":{"title":"接入与安装命令","level":"4.6.1","depth":2,"path":"console/servers/enroll.md","ref":"console/servers/enroll.md","articles":[]},"previous":{"title":"计费","level":"4.5","depth":1,"path":"console/billing.md","ref":"console/billing.md","articles":[]},"articles":[{"title":"接入与安装命令","level":"4.6.1","depth":2,"path":"console/servers/enroll.md","ref":"console/servers/enroll.md","articles":[]},{"title":"地址与域名","level":"4.6.2","depth":2,"path":"console/servers/addresses.md","ref":"console/servers/addresses.md","articles":[]},{"title":"能力位","level":"4.6.3","depth":2,"path":"console/servers/access-mask.md","ref":"console/servers/access-mask.md","articles":[]},{"title":"批量操作","level":"4.6.4","depth":2,"path":"console/servers/bulk.md","ref":"console/servers/bulk.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.55"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/servers/index.md","mtime":"2026-12-18T13:32:25.769Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-18T20:25:28.719Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

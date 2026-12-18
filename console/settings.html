@@ -1119,6 +1119,20 @@
 <li>计费时区决定自然月与周月账期的结算边界；改动只影响此后排定的边界，已排定的下一次结算不变。面板升级只替换面板本身并同步 agent 产物，各<strong>服务器</strong>上的 agent 还要在<strong>服务器</strong>列表单独推送。</li>
 <li>代理内核缓存在设置页按 <code>amd64</code> / <code>arm64</code> 各保留一份机队版本；重新下载替换机队缓存后，已装该核、同架构且未钉版的<strong>服务器</strong>会在一分钟内自动换到新版本并重启该核，下载前页面会提示波及台数以及该版本对哪些出站协议未经验证。已单独钉版的<strong>服务器</strong>不随机队缓存变化，可在<strong>服务器</strong>详情或命令页查看钉版状态、重新推送或点「回到机队版本」解除钉版；解除钉版后，这台<strong>服务器</strong>会在约一分钟内自动换回当前机队版本并重启该代理内核。</li>
 </ul>
+<h2 id="订阅来源上限">订阅来源上限</h2>
+<ul>
+<li>上限数的是一条订阅链接在 24 小时内被多少个不同来源地址拉取：IPv6 按 /64 计为一个来源，同时用 IPv4 与 IPv6 拉取的设备占两个名额。超过后新来源的拉取被拒绝并通知运营者，已拉取过的来源照常；填 0 不限制。重置用户的订阅令牌后名额从头算。</li>
+<li>面板在反向代理之后时，要在 panel.conf 里用 <code>trusted-proxy-cidr</code> 写上反向代理的网段，否则记下的来源都是代理自己的地址。</li>
+<li>设了上限后，订阅告诉客户端的更新间隔最多 12 小时（分流方案里设得更长的也按 12 小时），照这个间隔更新的设备一直留在 24 小时的窗口里。设备超过 24 小时没有更新时（关机，或客户端不按提示的间隔更新），它的名额会放出，可能被别的来源占走。</li>
+<li>调低上限不会踢掉已在窗口里的来源，要等它们 24 小时没有拉取、自己移出窗口。打开上限时名额从已有的拉取记录算起：24 小时内拉取过的来源照常放行，哪怕已经多于上限，只有新来源被拒绝，直到窗口里的来源少于上限个才进得来；要立刻给这样的用户腾出名额，就重置该用户的订阅令牌。</li>
+</ul>
+<h2 id="对外下载基址">对外下载基址</h2>
+<ul>
+<li>留空时，添加<strong>服务器</strong>的安装脚本从 GitHub Release 下载与本面板暂存版本相同的 agent 二进制。</li>
+<li>填写后，安装命令改从该基址取 <code>/download/install.sh</code>，脚本改从 <code>/download/agent/&lt;sha256&gt;/agent-linux-&lt;arch&gt;</code> 取二进制：地址按摘要寻址，只认脚本钉住的那一版。</li>
+<li>安装脚本由本面板按请求动态生成（含面板地址与摘要），所以该基址须是本面板 <code>/download/</code> 的反代；只托管静态文件的镜像取不到脚本。</li>
+<li>已注册<strong>服务器</strong>后续的 Agent 与 Proxy Core 更新走控制口（mTLS），不依赖这里。</li>
+</ul>
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="license.html">许可证</a></li>
@@ -1170,7 +1184,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"设置","level":"4.14","depth":1,"next":{"title":"许可证","level":"4.15","depth":1,"path":"console/license.md","ref":"console/license.md","articles":[]},"previous":{"title":"日志","level":"4.13","depth":1,"path":"console/logs.md","ref":"console/logs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.48"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/settings.md","mtime":"2026-12-09T20:29:21.217Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-10T06:14:16.572Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"设置","level":"4.14","depth":1,"next":{"title":"许可证","level":"4.15","depth":1,"path":"console/license.md","ref":"console/license.md","articles":[]},"previous":{"title":"日志","level":"4.13","depth":1,"path":"console/logs.md","ref":"console/logs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.55"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/settings.md","mtime":"2026-12-18T13:32:25.769Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-18T20:25:28.719Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

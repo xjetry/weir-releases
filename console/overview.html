@@ -1104,7 +1104,7 @@
 <h2 id="页面内容">页面内容</h2>
 <ul>
 <li>就绪清单：六步——确认控制面地址与下载基址、缓存各代理内核、首台<strong>服务器</strong>在线、新建首个<strong>节点</strong>、开通首个<strong>用户</strong>、用户成功连接。每步带「前往」入口；六步全部完成后清单自动收起，也可以按「关闭引导」提前关掉。</li>
-<li>需要关注：现在就要处理的对象，按类列出，如<strong>服务器</strong>离线、<strong>上游面板</strong>需关注（开启跨面板联邦且有异常上游面板时出现）、<strong>节点</strong>未生效、转发未生效、<strong>链式代理</strong>未生效、<strong>隧道</strong>未生效、出口路径异常、用户需处理。</li>
+<li>需要关注：现在就要处理的对象，按类列出，如<strong>服务器</strong>离线、<strong>上游面板</strong>需关注（开启跨面板联邦且有异常上游面板时出现，逐个点名）、<strong>节点</strong>未生效、转发未生效、<strong>链式代理</strong>未生效、<strong>隧道</strong>未生效、出口路径异常、用户需处理。每类行内点名前三个，其余在「等 N 项」的提示里；一类超过 100 个时提示里只列前 100 个，其余到列表页看。</li>
 <li>比例卡：<strong>服务器</strong>在线 / 总数、<strong>用户</strong>正常 / 总数，开启跨面板联邦时另有<strong>上游面板</strong>正常 / 总数（脚注显示需关注与已暂停数）。</li>
 <li>计数卡：<strong>节点</strong>数、转发规则数，开了租户子系统时另有<strong>租户</strong>数，启用<strong>计费</strong>时另有近 24 小时的计费审计数。点卡片进对应页。</li>
 <li>非平台租户的管理员登录时看到的是另一版：本租户的批发<strong>套餐</strong>（状态、已用/上限、剩余、倍率与到期）以及批发账单。</li>
@@ -1115,6 +1115,7 @@
 <li><strong>服务器</strong>离线只数还绑定着的机器；已解绑的<strong>服务器</strong>不计入，它们要用新的安装命令重新绑定。</li>
 <li>「<strong>节点</strong>未生效」说的是部署行显示启用、<strong>服务器</strong>上却没有这个监听：缺代理内核、TLS 材料解析不出，或端口被那台<strong>服务器</strong>上别的进程占着。</li>
 <li>「用户需处理」收的是账户已停用或已到期、<strong>套餐</strong>已耗尽、<strong>套餐</strong> 7 天内到期这四种。</li>
+<li>需要关注与侧栏的计数不定时自动刷新：在控制台里改了<strong>服务器</strong>、<strong>用户</strong>、<strong>节点</strong>、规则、<strong>隧道</strong>等对象后随之更新；<strong>服务器</strong>掉线、回执失败这类机器上报的变化，离开再回到总览（或刷新页面）时才看得到。</li>
 </ul>
 <h2 id="相关">相关</h2>
 <ul>
@@ -1166,7 +1167,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"总览","level":"4.1","depth":1,"next":{"title":"用户","level":"4.2","depth":1,"path":"console/users.md","ref":"console/users.md","articles":[]},"previous":{"title":"术语对照","level":"3.7","depth":1,"path":"concepts/glossary.md","ref":"concepts/glossary.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.48"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/overview.md","mtime":"2026-12-09T20:29:21.214Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-10T06:14:16.572Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"总览","level":"4.1","depth":1,"next":{"title":"用户","level":"4.2","depth":1,"path":"console/users.md","ref":"console/users.md","articles":[]},"previous":{"title":"术语对照","level":"3.7","depth":1,"path":"concepts/glossary.md","ref":"concepts/glossary.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.55"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/overview.md","mtime":"2026-12-14T03:08:53.225Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-18T20:25:28.719Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

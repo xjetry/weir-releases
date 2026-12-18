@@ -1097,7 +1097,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="状态与原因码">状态与原因码</h1>
-<p>部署行的扣发原因、应用态与应用原因，以及线路的拒因，全部闭集按码列出。</p>
+<p>部署行的扣发原因、成品节点暂不提供的原因、应用态与应用原因，以及线路的拒因，全部闭集按码列出。</p>
 <blockquote>
 <p>在哪里：网络 › 节点中查看部署；网络 › 线路中查看线路原因。</p>
 </blockquote>
@@ -1169,6 +1169,34 @@
 <td><code>server_disabled</code></td>
 <td>服务器已停用或已退役</td>
 <td>重新启用，或用安装命令重新绑定机器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="成品节点暂不提供的原因">成品节点暂不提供的原因</h2>
+<p>入口之后共用的成品节点，经「全部成品」范围持有它的用户此刻不合资格时，这件成品暂不提供给这位用户：没有实例、入口与端口；门户上留一张不带连接材料的卡说明原因，订阅里这条线按同一个码记作省略，控制台用户页套餐里的这件成品标「暂不提供」并写明原因。把已有用户持有的成品整件切换为入口之后共用时，确认框列出将暂不提供的用户与原因。原因不存库，每次读时现算；去掉造成它的设置后，成品自动补回给这位用户。本地成品的共享条件与切换见<a href="../console/proxy-endpoints/products.html#入口之后的线路由全部用户共用">成品节点 › 入口之后的线路由全部用户共用</a>。按名字授予这件成品的用户不合资格时，改动本身会被拒绝，不会落到这里；从上游面板同步来的这类成品例外：按名字授予与「全部成品」范围一样落到这里，码只会是 <code>shared_tail_rate</code> 或 <code>shared_tail_wholesale</code>，见<a href="../console/providers.html#入口之后共用的成品节点">上游面板 › 入口之后共用的成品节点</a>。</p>
+<table>
+<thead>
+<tr>
+<th>码</th>
+<th>含义</th>
+<th>修法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>shared_tail_rate</code></td>
+<td>用户的套餐带限速</td>
+<td>去掉这位用户套餐的限速</td>
+</tr>
+<tr>
+<td><code>shared_tail_filter</code></td>
+<td>用户在这条线路入口之后的服务器上有单独的协议过滤设置</td>
+<td>去掉这位用户在这些服务器上的协议过滤设置</td>
+</tr>
+<tr>
+<td><code>shared_tail_wholesale</code></td>
+<td>用户所属租户的批发套餐带限速</td>
+<td>去掉这个租户批发套餐的限速</td>
 </tr>
 </tbody>
 </table>
@@ -1351,8 +1379,18 @@
 <tbody>
 <tr>
 <td><code>core_cannot_carry</code></td>
-<td>代理核心不能承载线路的协议、选择器或出口配置</td>
-<td>修复线路配置</td>
+<td>代理核心不能承载线路</td>
+<td>查看线路诊断与出站实测</td>
+</tr>
+<tr>
+<td><code>core_protocol_rejected</code></td>
+<td>服务器上的代理核心拒绝了出站协议</td>
+<td>换用支持该协议的代理核心或更换落地协议</td>
+</tr>
+<tr>
+<td><code>core_check_indeterminate</code></td>
+<td>服务器未测出代理核心是否支持出站协议</td>
+<td>查看服务器诊断，等待重测</td>
 </tr>
 <tr>
 <td><code>owner_credential_missing</code></td>
@@ -1476,7 +1514,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"状态与原因码","level":"6.4","depth":1,"next":{"title":"端口与网络要求","level":"6.5","depth":1,"path":"reference/network-requirements.md","ref":"reference/network-requirements.md","articles":[]},"previous":{"title":"能力位","level":"6.3","depth":1,"path":"reference/access-mask.md","ref":"reference/access-mask.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.48"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/states.md","mtime":"2026-12-09T20:29:21.222Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-10T06:14:16.572Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"状态与原因码","level":"6.4","depth":1,"next":{"title":"端口与网络要求","level":"6.5","depth":1,"path":"reference/network-requirements.md","ref":"reference/network-requirements.md","articles":[]},"previous":{"title":"能力位","level":"6.3","depth":1,"path":"reference/access-mask.md","ref":"reference/access-mask.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.55"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/states.md","mtime":"2026-12-18T00:47:15.786Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-18T20:25:28.719Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

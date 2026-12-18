@@ -1261,7 +1261,13 @@
 <td>最后使用节点</td>
 <td>只读</td>
 <td>—</td>
-<td>与用户列表同一列的口径。<strong>成品节点</strong>链到节点页定位那条成品，其余链到那台<strong>服务器</strong>的详情。</td>
+<td>与用户列表同一列的口径；涉及单台<strong>服务器</strong>且该用户当前有授权时，在服务器名旁并列该用户读到的授权名（两者相同时只写一次）。<strong>成品节点</strong>链到节点页定位那条成品，其余链到那台<strong>服务器</strong>的详情。</td>
+</tr>
+<tr>
+<td>在线来源</td>
+<td>只读</td>
+<td>—</td>
+<td>最近一分钟内跨<strong>服务器</strong>去重后的在线来源数与各对象覆盖状态；各对象的<strong>服务器</strong>署名同时并列该用户读到的授权名或入口名（租户会话隐藏的机器照旧不显示）。</td>
 </tr>
 <tr>
 <td>订阅链接</td>
@@ -1290,7 +1296,7 @@
 </tbody>
 </table>
 <h3 id="套餐管理">套餐管理</h3>
-<p>一张卡一份<strong>套餐</strong>。卡上：状态徽标（「生效中」或停服原因）、跟随的模板、各台<strong>服务器</strong>的<strong>服务器上限</strong>与已用、各<strong>授权体</strong>的上限与已用（撑破后另挂「超额」徽标）、账期与下次重置、有效期、<strong>套餐倍率</strong>、规则数与转发端口上限、追加流量与调账、续期快捷按钮（+N 天）。</p>
+<p>一张卡一份<strong>套餐</strong>。卡上：状态徽标（「生效中」或停服原因）、跟随的模板、各台<strong>服务器</strong>的<strong>服务器上限</strong>与已用、各<strong>授权体</strong>的上限与已用（单台<strong>服务器</strong>的上限与授权体在服务器名旁并列该用户读到的授权名，两者相同时只写一次；撑破后另挂「超额」徽标；入口之后共用的<strong>成品节点</strong>对这位<strong>用户</strong>不合资格时标「暂不提供」并写明原因，见<a href="proxy-endpoints/products.html#用户一侧的条件">成品节点 › 用户一侧的条件</a>）、账期与下次重置、有效期、<strong>套餐倍率</strong>、规则数与转发端口上限、追加流量与调账、续期快捷按钮（+N 天）。合并预览里的<strong>服务器上限</strong>，以及删除或编辑套餐前确认框里的撤回规则清单（入口与被撤回的<strong>服务器代理</strong>），同样在运维名旁并列该用户读到的授权名或入口名。</p>
 <table>
 <thead>
 <tr>
@@ -1358,7 +1364,7 @@
 </tbody>
 </table>
 <h3 id="可用服务器">可用服务器</h3>
-<p>可用的<strong>服务器</strong>由<strong>套餐</strong>决定，这里只维护单台<strong>服务器</strong>上的例外。列：<strong>服务器</strong>、授权来源、账期用量、剩余流量（套餐剩余量与服务器剩余量两个数，∞ 为不限）、生效能力。</p>
+<p>可用的<strong>服务器</strong>由<strong>套餐</strong>决定，这里只维护单台<strong>服务器</strong>上的例外。列：<strong>服务器</strong>（有授权时在运维名旁并列该用户读到的授权名，覆盖编辑弹窗标题同样并列；已无对应授权的孤儿覆盖只显示运维名）、授权来源、账期用量（含按入口流量估算的共用成品成本时标「估算」徽标，见<a href="proxy-endpoints/products.html#计费与估算">成品节点 › 计费与估算</a>）、剩余流量（套餐剩余量与服务器剩余量两个数，∞ 为不限）、生效能力。</p>
 <table>
 <thead>
 <tr>
@@ -1379,7 +1385,7 @@
 <td>L7 协议拦截</td>
 <td>否</td>
 <td><strong>继承</strong></td>
-<td>每种协议一个三态：<strong>继承</strong>、强制拦截、强制放行。协议有 TLS、HTTP、HTTP/2 (h2c)、SSH、SOCKS、BitTorrent。只作用于转发面：代理流量自首字节即加密，无从分类，拦截不限制代理面。</td>
+<td>每种协议一个三态：<strong>继承</strong>、强制拦截、强制放行。协议有 TLS、HTTP、HTTP/2 (h2c)、SSH、SOCKS、BitTorrent。只作用于转发面：代理流量自首字节即加密，无从分类，拦截不限制代理面。在入口之后共用的<strong>成品节点</strong>入口之后的<strong>服务器</strong>上设与默认不同的覆盖时，按名字授予会被拒、经「全部成品」范围持有的按件暂不提供，见<a href="proxy-endpoints/products.html#用户一侧的条件">成品节点 › 用户一侧的条件</a>。</td>
 </tr>
 <tr>
 <td>清空覆盖</td>
@@ -1428,7 +1434,7 @@
 </table>
 <p>「添加设备」按钮只在 WireGuard 隧道这项可选功能开着时出现。设备归用户，一台设备在它持有的每条线路上共用同一组身份。平台管理员与租户管理员均可在用户详情的「隧道设备」页签管理名下用户的设备并下载就绪身份的 WireGuard <code>.conf</code> 配置；租户管理员仅能看到本租户终端子用户的设备，且不显示平台内部服务器信息。</p>
 <h3 id="用量明细">用量明细</h3>
-<p>按<strong>服务器</strong>与面列出累计用量：转发上行、转发下行、网卡流量。<strong>服务器</strong>被删除后，行上写「服务器已删除」与 id 前八位。</p>
+<p>按<strong>服务器</strong>与面列出累计用量：转发上行、转发下行、网卡流量。当前有授权的<strong>服务器</strong>子行与<strong>服务器代理</strong>归属行在运维名旁并列该用户读到的授权名；历史无授权的只显示运维名；<strong>服务器</strong>被删除后，行上写「服务器已删除」与 id 前八位。</p>
 <h3 id="计费流水">计费流水</h3>
 <table>
 <thead>
@@ -1466,7 +1472,7 @@
 </tr>
 </tbody>
 </table>
-<p>同一页签下方是「条款版本」：价格、计价<strong>授权体</strong>或账期变化时留一版，合并也留一版；只保留当期与上一期账期的版本。每版列出<strong>套餐倍率</strong>与<strong>授权体倍率</strong>。</p>
+<p>同一页签下方是「条款版本」：价格、计价<strong>授权体</strong>或账期变化时留一版，合并也留一版；只保留当期与上一期账期的版本。每版列出<strong>套餐倍率</strong>与<strong>授权体倍率</strong>（单机<strong>授权体</strong>在运维名旁并列该用户读到的授权名）。</p>
 <h3 id="安全">安全</h3>
 <table>
 <thead>
@@ -1516,6 +1522,15 @@
 </tr>
 </tbody>
 </table>
+<h2 id="在线来源的计数口径">在线来源的计数口径</h2>
+<ul>
+<li>在线来源是最近一分钟内还有收发的来源地址，客户端应答服务器的保活探测也算在场；客户端断开或无声消失后约一分钟不再计入。IPv4 按地址、IPv6 按 /64 去重。</li>
+<li>经内核转发的连接按客户端发出的包计：只有<strong>服务器</strong>在发、客户端不再回应的连接约一分钟后不计，正常断开的下一个周期就不计。agent 升级之前就建好的连接在重连之前、以及打不开连接计数的<strong>服务器</strong>上，仍按连接的剩余超时判，<strong>服务器</strong>还有数据在重传时约三分钟才不计。</li>
+<li>连接计数只在有内核转发规则的<strong>服务器</strong>上打开：在没有内核转发规则的<strong>服务器</strong>上，按用户分口的代理与用户态 TCP+UDP 转发规则的 UDP 一半也按剩余超时判，同一种代理放在不同<strong>服务器</strong>上可能按不同判法读。</li>
+<li>xray 节点上客户端自己发的保活不算，挂着不用的连接空闲一分钟后就不计（xray 每空闲 5 分钟探一次保活，客户端应答后的那一分钟算在场）。</li>
+<li>只走 UDP 的来源按 xray 内核在线表计，最后一个包之后至多约 4 分钟才不计（xray 的 UDP 会话空闲两三分钟后结束，再加一个观测周期）；标「按内核在线表计」的对象也按 xray 内核在线表计：客户端正常断开随即不计，无声消失或挂着不用的 TCP 连接要过 5 到 15 分钟才不计。</li>
+<li>面板刚启动时，满两个观测周期（约 2 分钟）后读数才完整。读数带「≥」时，名下有对象可能有来源、而这一次没有计它或没计全，实际来源数不少于此数。告警阈值在通知设置里配置，连续两个周期超过时发一条通知，只告警，不停用。</li>
+</ul>
 <h2 id="注意">注意</h2>
 <ul>
 <li>新建用户时账户到期默认是下一个整点：不改就建出一个一小时内到期的账号。账户到期管接入寿命，<strong>套餐</strong>到期管卖出的范围，两者互不跟随。</li>
@@ -1523,6 +1538,7 @@
 <li>登录密码明文只在交付包里出现一次，关掉弹窗后只能在「安全」页签重置。</li>
 <li>同一用户下，一台<strong>服务器</strong>在任意时刻至多被一份<strong>套餐</strong>覆盖；新<strong>套餐</strong>可以在旧<strong>套餐</strong>到期的那一刻接上。</li>
 <li>停用用户立即收回接入与转发，但不暂停<strong>套餐</strong>账期：结算日照常结算。平台管理员账号不能停用或删除，忘记密码用命令行 <code>admin passwd</code> 重置。</li>
+<li>概览里的历史流量是网卡口径，套餐管理页签的已用另含计费方向（单向取 max(in, out)）与<strong>服务器</strong>倍率，两者可以不同。</li>
 <li>没有任何<strong>套餐</strong>覆盖的流量不入账，记为未归账流量；它跨账期累加，不与<strong>套餐</strong>的超额相加。</li>
 </ul>
 <h2 id="相关">相关</h2>
@@ -1576,7 +1592,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"用户","level":"4.2","depth":1,"next":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"previous":{"title":"总览","level":"4.1","depth":1,"path":"console/overview.md","ref":"console/overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.48"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/users.md","mtime":"2026-12-09T20:29:21.218Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-10T06:14:16.572Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"用户","level":"4.2","depth":1,"next":{"title":"套餐模板","level":"4.3","depth":1,"path":"console/plan-templates.md","ref":"console/plan-templates.md","articles":[]},"previous":{"title":"总览","level":"4.1","depth":1,"path":"console/overview.md","ref":"console/overview.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.55"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/users.md","mtime":"2026-12-18T13:32:25.769Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-18T20:25:28.719Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

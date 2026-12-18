@@ -1108,11 +1108,72 @@
 <li>未选节点的草稿不生成实例与落地身份。隧道整隧道交付必须以隧道线路开头，不能开放可落地；直出后不能再接中转或链式。</li>
 <li>关闭可落地之前，先解除借用它的成品、用户规则和链式代理引用。删除不必先解除：以它为落地的成品、以它收尾或经过它的转发规则随它一并删除，删除预检逐项列出，输入名称即确认全部。</li>
 </ul>
+<h2 id="入口之后的线路由全部用户共用">入口之后的线路由全部用户共用</h2>
+<p>新建或编辑代理成品的弹窗里，<strong>线路段</strong>下方有复选框「入口之后的线路由全部用户共用」：默认不勾（独占，每位用户全程各自占用端口与线路），只对平台管理员出现，租户管理员看不到。勾上后，成品详情展开行会显示「入口之后的线路由全部用户共用」。</p>
+<ul>
+<li>勾上之后，每位<strong>用户</strong>仍有自己在入口<strong>服务器</strong>上的端口、入口地址、落地凭据与订阅行，落地一侧仍按各人的凭据区分<strong>用户</strong>；入口之后的各跳在每台<strong>服务器</strong>上只装一条、只占一个端口，由这件成品的全部<strong>用户</strong>共用。</li>
+<li>共用线路在第一位合资格<strong>用户</strong>持有这件成品时建立，最后一位持有人离开后释放；持有人仅停服或暂停不算离开，被暂不提供的<strong>用户</strong>不维持共用线路。</li>
+<li>平台管理员的自用<strong>套餐</strong>默认覆盖「全部」成品，新建共用成品时平台管理员当场成为持有人，入口之后的共用线路随即便会建立；之后要改共享方式，须走下文「切换共享方式」。</li>
+</ul>
+<h3 id="成品需要满足的条件">成品需要满足的条件</h3>
+<ul>
+<li>成品要同时满足：已发布（非草稿）、代理协议交付、<strong>线路段</strong>展开至少两跳、首段不是<strong>隧道线路</strong>、落地是本面板部署的<strong>节点</strong>（直接选部署，或借用落地为本面板部署的成品）且该落地协议能按凭据区分<strong>用户</strong>（按端口分口的协议不可用）；线路上每台<strong>服务器</strong>的出口地址固定（非动态出口），入口之后每台<strong>服务器</strong>的 agent 支持按来源放行，末跳与落地在同一台<strong>服务器</strong>时该机的 agent 还须支持本机投递按来源放行。从<strong>上游面板</strong>同步来的镜像成品只读，不能开启或切换。</li>
+<li>表单里本地就能判出的不合格形状（还是草稿、非协议交付、落地是外部代理 URI、首段是<strong>隧道线路</strong>、没有<strong>线路段</strong>，或仅有一跳的单服务器或单成员<strong>组合线路</strong>）：未勾选时复选框禁用并在下方写出原因；已勾选后再把草稿改到不合格形状时，复选框保持可取消勾选，保存按钮禁用，直到修回合格形状或取消勾选。</li>
+<li>其余条件（落地协议能否按凭据区分<strong>用户</strong>、<strong>组合线路</strong>展开后的实际跳数、<strong>服务器</strong>是否动态出口、agent 是否支持按来源放行或本机投递按来源放行）在保存时由服务端核对，不满足则拒绝保存并在复选框下方显示原因，点名成品或对应<strong>服务器</strong>。没有<strong>用户</strong>持有时编辑线路段，以及后续有新<strong>用户</strong>取得这件成品时，服务端都会复核这些条件。</li>
+</ul>
+<h3 id="用户一侧的条件">用户一侧的条件</h3>
+<p>入口之后的线路由全体<strong>用户</strong>共用，无法对单个<strong>用户</strong>或单个<strong>租户</strong>单独限速或做不同的协议过滤。以下任一情形视为不合资格：</p>
+<ul>
+<li><strong>用户</strong>持有这件成品的零售<strong>套餐</strong>带限速；</li>
+<li><strong>用户</strong>所属<strong>租户</strong>卖这件成品的批发<strong>套餐</strong>带限速；</li>
+<li><strong>用户</strong>在入口之后的任一台<strong>服务器</strong>上有与该<strong>服务器</strong>默认设置不同的 L7 协议过滤覆盖（与默认相同的覆盖不影响）。</li>
+</ul>
+<p>不合资格时，按零售授予方式分两种结局：</p>
+<ul>
+<li>按名字授予（在<strong>套餐</strong>里逐件点名这件成品）：让<strong>用户</strong>不合资格的那次写入（开通或修改<strong>套餐</strong>加限速、修改批发<strong>套餐</strong>加限速、在入口之后的<strong>服务器</strong>上设与默认不同的协议过滤、修改<strong>服务器</strong>默认过滤使已有覆盖与默认不同等）整笔被拒，点名对应<strong>用户</strong>或<strong>租户</strong>。</li>
+<li>经「全部成品」范围持有：写入照常成立，仅这件成品按件暂不提供给这位<strong>用户</strong>——没有实例、入口与端口；订阅正文省略这一行，门户保留一张不带连接材料的卡片写明原因，控制台用户详情「套餐管理」里这件成品标「暂不提供」并写明原因，同一<strong>套餐</strong>里的其他线路照常。去掉限速、移除或对齐协议过滤（包括<strong>服务器</strong>默认过滤改回一致，或<strong>组合线路</strong>成员变更使那台<strong>服务器</strong>离开入口之后）后自动补回，入口端口重新分配，不保证沿用停发前的端口。对应原因码 <code>shared_tail_rate</code>、<code>shared_tail_filter</code>、<code>shared_tail_wholesale</code> 见<a href="../../reference/states.html#成品节点暂不提供的原因">状态与原因码 › 成品节点暂不提供的原因</a>。</li>
+</ul>
+<p>跨面板联邦下委托子用户的资格确认、切换与端口上限口径，见<a href="../providers.html#入口之后共用的成品节点">上游面板 › 入口之后共用的成品节点</a>与<a href="../tenants.html#联邦租户与入口之后共用的成品节点">租户 › 联邦租户与入口之后共用的成品节点</a>。</p>
+<h3 id="切换共享方式">切换共享方式</h3>
+<p>成品已有<strong>用户</strong>持有时，编辑弹窗里的复选框禁用并提示「已有用户持有，不能直接更改共享方式。」，下方出现「切换共享方式」按钮（仅平台管理员可见；镜像成品不可切换；命令行对应 <code>weirctl call AdminService/PreviewProductSharingSwitch</code> 与 <code>AdminService/SwitchProductSharing</code>，Telegram bot 不开放切换）。没有<strong>用户</strong>持有时没有这个按钮，直接在表单里勾选或取消后保存。</p>
+<ul>
+<li>点「切换共享方式」打开确认框，每次打开都会重新预检，列出：切换方向与受影响的<strong>用户</strong>数（切成共用时只算保留实例、进入共用线路的<strong>用户</strong>）；切成共用时，经「全部成品」范围持有且不合资格、切换后将暂不提供的<strong>用户</strong>清单与原因；入口之后各台<strong>服务器</strong>的端口变化（切成共用时每台放出多少个端口；切回独占时每台需要多少个、空闲多少个、不够时列出缺口）。</li>
+<li>确认后一次写完：保留实例的每位<strong>用户</strong>的规则、入口<strong>服务器</strong>与端口、地址、凭据、订阅正文与已用量都不变，<strong>用户</strong>不用更新订阅。切成共用时，暂不提供清单里的<strong>用户</strong>实例随切换收回，订阅里不再有这条线；之后切回独占时，他们不计入切回独占预检的端口需求，切换完成后自动按独占持有人补回。</li>
+<li>两个方向对连接的影响不同：<ul>
+<li>独占切为共用：新连接可能在一两秒内失败后恢复；已建立的连接停止传输但不会立即关闭，需等客户端超时或保活失败后重连（没有超时的长连接会一直挂着）。</li>
+<li>共用切回独占：新连接正常建立，已建立的连接不会中断。</li>
+</ul>
+</li>
+<li>以下情形整件拒绝、库中数据不变（确认框呈拒因且不能确认；若预检之后持有人、暂不提供名单或原因、入口之后的<strong>服务器</strong>或共享方式发生变化，提交时旧确认码被拒并自动重新预检）：<ul>
+<li>切回独占时，入口之后任一台<strong>服务器</strong>空闲端口不够（确认框逐台列出缺口，拒因点名首台缺口<strong>服务器</strong>）；</li>
+<li>有持有人的线路还没按成品当前设置生效，或线路形状与成品当前定义不一致（例如<strong>套餐</strong>刚到期尚未回收实例、许可限制导致编辑留旧等，点名该<strong>用户</strong>）；</li>
+<li>切成共用时，成品自身不再满足共用条件、有按名字授予的持有人不合资格，或有未经下游面板确认可共用的联邦委托持有人（含暂时没有实例的委托准入，见<a href="../tenants.html#切换已委托成品的共享方式">租户 › 切换已委托成品的共享方式</a>）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="共用线路故障与维护">共用线路故障与维护</h3>
+<ul>
+<li>入口之后的共用线路上任一跳出问题（例如某台<strong>服务器</strong>停用、两跳之间的互联停用、某台<strong>服务器</strong>的 agent 失去按来源放行能力），全体持有人在控制台<strong>线路实例</strong>、门户卡片与订阅省略记录里读到同一个原因（路径级故障如<strong>服务器</strong>停用时入口一并停发）；问题消除后全体自动恢复。</li>
+<li>这与单个<strong>用户</strong>的停服分开：单独一位<strong>用户</strong>停用、<strong>套餐</strong>暂停、到期或额度用尽时，只扣他自己的入口，入口之后的共用线路与这件成品的其他<strong>用户</strong>不受影响。</li>
+<li>停用或删除入口之后的<strong>服务器</strong>、停用相关互联时，确认框会列出受影响的这件成品规则与共用跳；删除被共用线路钉住的<strong>服务器地址</strong>同样被拒并点名这件成品。</li>
+<li>给<strong>租户</strong>批发<strong>套餐</strong>设了每台服务器的转发端口数上限时，入口之后共用的成品在入口之后的每台<strong>服务器</strong>上仍为每位持有人各算这家<strong>租户</strong>的一个名额，不因共用绕过租户端口上限。</li>
+</ul>
+<h3 id="计费与估算">计费与估算</h3>
+<ul>
+<li><strong>用户</strong>的<strong>套餐</strong>额度与成品自身上限仍只按这位<strong>用户</strong>在入口<strong>服务器</strong>上的流量扣量，与独占成品口径相同，不会因共用多扣或少扣；落地一侧仍按各人凭据单独记实测流量。</li>
+<li>入口之后的<strong>服务器</strong>上不再有按人区分的实测流量：<strong>用户</strong>零售<strong>套餐</strong>与所属<strong>租户</strong>批发<strong>套餐</strong>在这些<strong>服务器</strong>上的成本账，改按该<strong>用户</strong>入口那一窗的流量、照各台<strong>服务器</strong>自己的计费方向估算；<strong>套餐</strong>给这些<strong>服务器</strong>设的<strong>服务器上限</strong>也按这份估算触发（越线只停这位<strong>用户</strong>自己的入口，不影响共用线路上的其他人），触发时刻可能比实际流经量略早或略晚。</li>
+<li><strong>服务器</strong>自身的实测总流量只含实测、不含估算。</li>
+<li>在用户详情的「可用服务器」页签，账期用量含估算部分的行标有「估算」徽标（仅标明含估算，不单列估算字节数；该页只列<strong>套餐</strong>直接覆盖或有覆盖设置的<strong>服务器</strong>，只经成品持有的<strong>用户</strong>在该页没有对应行）。</li>
+<li>切换共享方式不动已记的流量；切换前后的边界上，入口之后各<strong>服务器</strong>的成本行可能有一个采样周期的出入，<strong>用户</strong>的<strong>套餐</strong>额度不受影响。</li>
+</ul>
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="../plan-templates.html">套餐模板</a></li>
 <li><a href="../routes/composite.html">组合线路</a></li>
 <li><a href="../tunnels.html">隧道</a></li>
+<li><a href="../providers.html">上游面板</a></li>
+<li><a href="../tenants.html">租户</a></li>
+<li><a href="../../reference/states.html">状态与原因码</a></li>
 </ul>
 
                                 
@@ -1157,7 +1218,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"成品节点","level":"4.7.3","depth":2,"next":{"title":"公共节点与自建节点","level":"4.7.4","depth":2,"path":"console/proxy-endpoints/public.md","ref":"console/proxy-endpoints/public.md","articles":[]},"previous":{"title":"部署与应用态","level":"4.7.2","depth":2,"path":"console/proxy-endpoints/deployments.md","ref":"console/proxy-endpoints/deployments.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.48"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/proxy-endpoints/products.md","mtime":"2026-12-09T20:29:21.216Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-10T06:14:16.572Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"成品节点","level":"4.7.3","depth":2,"next":{"title":"公共节点与自建节点","level":"4.7.4","depth":2,"path":"console/proxy-endpoints/public.md","ref":"console/proxy-endpoints/public.md","articles":[]},"previous":{"title":"部署与应用态","level":"4.7.2","depth":2,"path":"console/proxy-endpoints/deployments.md","ref":"console/proxy-endpoints/deployments.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.55"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/proxy-endpoints/products.md","mtime":"2026-12-18T00:47:15.783Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-18T20:25:28.719Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>
