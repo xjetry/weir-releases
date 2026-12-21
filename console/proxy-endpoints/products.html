@@ -384,7 +384,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.3" data-path="../servers/access-mask.html">
+        <li class="chapter " data-level="4.6.3" data-path="../servers/shared-listeners.html">
+            
+                <a href="../servers/shared-listeners.html">
+            
+                    
+                    共享监听
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.6.4" data-path="../servers/access-mask.html">
             
                 <a href="../servers/access-mask.html">
             
@@ -397,7 +410,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.4" data-path="../servers/bulk.html">
+        <li class="chapter " data-level="4.6.5" data-path="../servers/bulk.html">
             
                 <a href="../servers/bulk.html">
             
@@ -981,6 +994,32 @@
             
         </li>
     
+        <li class="chapter " data-level="6.1.9" data-path="../../reference/protocols/hysteria2.html">
+            
+                <a href="../../reference/protocols/hysteria2.html">
+            
+                    
+                    Hysteria2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="6.1.10" data-path="../../reference/protocols/tuic.html">
+            
+                <a href="../../reference/protocols/tuic.html">
+            
+                    
+                    TUIC
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -1103,10 +1142,38 @@
 </blockquote>
 <ul>
 <li>从节点页点新建成品节点，按顺序选择线路段、节点与可选链式，再配置可直连、可落地用途；套餐可以直接圈选成品。</li>
-<li>线路段由服务器、透明组合或首段隧道线路组成，不包含协议跳。代理身份由节点与可选链式承载；借用另一成品只借它的节点与链，不借它的线路段。</li>
-<li>节点可选本面板部署、可落地且非草稿的部署型成品、外部代理 URI；隧道交付还可选隧道出口直出。只有直接选本面板部署才能自带链式，最多一段。</li>
+<li>线路段由服务器、透明组合或首段隧道线路组成，不包含协议跳。开启联邦后，代理协议成品的<strong>线路段</strong>还可以放<strong>上游面板</strong>提供的转发<strong>服务器</strong>、上游目录标为全转发的<strong>组合线路</strong>或含上游成员的本面板<strong>组合线路</strong>，独占成品见下文「线路段或节点在上游的独占成品」，入口之后共用的成品见「入口之后的线路由全部用户共用」。代理身份由节点与可选链式承载；借用另一成品只借它的节点与链，不借它的线路段。</li>
+<li>节点可选本面板部署、<strong>上游面板</strong>的代理部署（独占成品可用各类代理部署，共用尾段成品限于按凭据区分用户的代理部署，见下文）、可落地且非草稿的本面板部署型成品、上游目录标为可落地的镜像<strong>成品节点</strong>（只限独占成品，见下文）、外部代理 URI；隧道交付还可选隧道出口直出。只有直接选本面板部署才能自带链式，最多一段。</li>
 <li>未选节点的草稿不生成实例与落地身份。隧道整隧道交付必须以隧道线路开头，不能开放可落地；直出后不能再接中转或链式。</li>
 <li>关闭可落地之前，先解除借用它的成品、用户规则和链式代理引用。删除不必先解除：以它为落地的成品、以它收尾或经过它的转发规则随它一并删除，删除预检逐项列出，输入名称即确认全部。</li>
+</ul>
+<h2 id="线路段或节点在上游的独占成品">线路段或节点在上游的独占成品</h2>
+<p>开启联邦后，独占（不勾「入口之后的线路由全部用户共用」）的代理协议成品可以用<strong>上游面板</strong>提供的资源：</p>
+<ul>
+<li><strong>线路段</strong>里可以放上游的转发<strong>服务器</strong>、上游目录标为全转发的<strong>组合线路</strong>，或含上游成员的本面板<strong>组合线路</strong>；第一段也可以是上游的转发<strong>服务器</strong>，这时客户端直接连上游的入口。</li>
+<li>节点可以选上游的代理部署，或选上游目录标为可落地的镜像<strong>成品节点</strong>：每位持有人在上游各有一份上游为该路径单独生成的落地席位与独立凭据（落上游镜像成品时不复用委托子用户的直连成品凭据），订阅与门户给出的就是它。节点选上游部署或上游镜像<strong>成品节点</strong>时不能再带链式，也不能开放可落地用途，已被别的成品借作落地的成品也不能改成落在上游。</li>
+<li>前提：用到的每家上游都已升到支持混合委托路径的版本，并在目录里开放了所用的用途（转发<strong>服务器</strong>开放转发，落地所在<strong>服务器</strong>开放服务器代理）；节点选上游部署时，这家上游还要支持跨面板的链式规则，落地协议按用户分端口（如 Snell v5）时还要声明受理这类协议，否则保存被拒为 <code>selector_unsupported</code>（「落地的节点分不清用户身份，承载不了一条链的席位」）；节点选上游镜像<strong>成品节点</strong>时，这家上游还须声明支持成品链尾且该成品在目录中标为可落地（协议交付、部署落地、非隧道领头、非草稿并开放落地位），且前置<strong>线路段</strong>可接该上游成品（本面板转发位置之后，或同一家上游的转发段之后）。</li>
+<li>以下形状保存时被拒，句子是「…暂不支持这种用法」（<code>mirrored_delegation_unsupported</code>），点名对应的上游<strong>服务器</strong>、<strong>组合线路</strong>、部署或成品：<ul>
+<li>上游<strong>组合线路</strong>之后直接落本面板节点（中间要接一台本面板转发<strong>服务器</strong>）；</li>
+<li>含协议面成员、或上游没标全转发的上游<strong>组合线路</strong>；</li>
+<li>节点选上游部署或上游镜像<strong>成品节点</strong>又带链式，或又开放可落地用途；</li>
+<li>节点选未标可落地或上游未声明支持成品链尾的上游镜像<strong>成品节点</strong>，或入口之后共用的成品落到上游镜像<strong>成品节点</strong>；</li>
+<li>WireGuard 交付、或首段是<strong>隧道线路</strong>的成品含上游成员或落到上游镜像<strong>成品节点</strong>；</li>
+<li>用到的上游还没升级（提示与升级之前相同）。</li>
+</ul>
+</li>
+<li>持有人取得成品后，每位持有人在上游各持一段，要等上游确认：<ul>
+<li>确认之前这位持有人的这条线不下发：订阅里没有这一行，门户卡片不带连接材料、读「该节点接入尚未就绪」；成品列表展开行读「等上游确认：N 位用户」。</li>
+<li>上游拒绝某位持有人时只停这一位，门户卡片读「该节点暂无法开通接入」；展开行读「上游拒绝：N 位用户」，下面按原因列出各几位。同一件成品的其他持有人照常。</li>
+<li>全部持有人都已确认时，展开行不显示这两项。</li>
+<li>改<strong>线路段</strong>换了上游成员时，持有人在上游确认新的那一段之前暂停，确认后恢复。</li>
+</ul>
+</li>
+<li>节点在上游（上游代理部署或上游镜像<strong>成品节点</strong>）时，持有人可以在门户成品卡片点「轮换成品凭据」：上游确认之前这一行暂不下发，确认后订阅换成新凭据，旧凭据在上游不再被接受。</li>
+<li>计费：持有人的零售额度只在入口扣一次。入口在本面板时扣入口那一跳的流量；入口就在上游时，扣从上游拉回的入口那一段的流量。其余上游段只记成本，上游把它们计入给本面板的批发<strong>套餐</strong>；节点选上游镜像<strong>成品节点</strong>时，上游按该成品扣一次本面板联邦租户的批发额度与成品授权体上限且不混入直连成品用量拉回（若带同一家上游前置转发段，则前置段扣批发一次，成品落地席位只记成本）。</li>
+<li>入口就在上游或节点在上游（上游代理部署或上游镜像<strong>成品节点</strong>）时，持有人额度用尽、成品停用或持有人停用，本面板会让上游停掉这位持有人的入口或上游落地席位（凭据不再可用），恢复后上游重新启用；仅入口在本面板且上游为纯转发中转段时，本地扣发不传到上游。</li>
+<li>含上游成员或落在上游（含上游镜像<strong>成品节点</strong>）的成品不能写进联邦<strong>租户</strong>的批发<strong>套餐</strong>（「…不能放进联邦租户的批发套餐」，<code>federation_single_hop</code>），也不进联邦<strong>租户</strong>的「全部」名册；已被联邦<strong>租户</strong>点名持有的成品也不能改成含上游成员或落在上游。</li>
+<li>移除<strong>上游面板</strong>时，含它的成员或落在它节点、镜像<strong>成品节点</strong>上的成品在移除预告里列出，随移除一并删除。</li>
 </ul>
 <h2 id="入口之后的线路由全部用户共用">入口之后的线路由全部用户共用</h2>
 <p>新建或编辑代理成品的弹窗里，<strong>线路段</strong>下方有复选框「入口之后的线路由全部用户共用」：默认不勾（独占，每位用户全程各自占用端口与线路），只对平台管理员出现，租户管理员看不到。勾上后，成品详情展开行会显示「入口之后的线路由全部用户共用」。</p>
@@ -1117,12 +1184,15 @@
 </ul>
 <h3 id="成品需要满足的条件">成品需要满足的条件</h3>
 <ul>
-<li>成品要同时满足：已发布（非草稿）、代理协议交付、<strong>线路段</strong>展开至少两跳、首段不是<strong>隧道线路</strong>、落地是本面板部署的<strong>节点</strong>（直接选部署，或借用落地为本面板部署的成品）且该落地协议能按凭据区分<strong>用户</strong>（按端口分口的协议不可用）；线路上每台<strong>服务器</strong>的出口地址固定（非动态出口），入口之后每台<strong>服务器</strong>的 agent 支持按来源放行，末跳与落地在同一台<strong>服务器</strong>时该机的 agent 还须支持本机投递按来源放行。从<strong>上游面板</strong>同步来的镜像成品只读，不能开启或切换。</li>
+<li>成品要同时满足：已发布（非草稿）、代理协议交付、<strong>线路段</strong>展开至少两跳、首段不是<strong>隧道线路</strong>、落地是本面板部署、借用落地为本面板部署的成品，或<strong>上游面板</strong>按凭据区分<strong>用户</strong>的代理部署（按端口分口的协议不可用，选上游部署时不能带出口链段、不能开放可落地用途）；入口（第一跳）必须是本面板自己的<strong>服务器</strong>；线路上每台<strong>服务器</strong>（含上游<strong>服务器</strong>与上游<strong>组合线路</strong>）的出口地址固定（非动态出口），入口之后每台本面板<strong>服务器</strong>的 agent 支持按来源放行，末跳与落地在同一台本面板<strong>服务器</strong>时该机的 agent 还须支持本机投递按来源放行。从<strong>上游面板</strong>同步来的镜像成品只读，不能开启或切换。</li>
+<li>入口之后的位置可以放上游的转发<strong>服务器</strong>、上游目录标为全转发的<strong>组合线路</strong>，以及含上游成员的本面板<strong>组合线路</strong>。每个上游位置要满足：这家上游已升到支持混合委托路径的版本，上游<strong>服务器</strong>开放了转发用途，并且上游在目录里把这个位置标为可作下游面板的中转——上游给本面板的批发<strong>套餐</strong>卖这个位置的那一份带限速、或上游还没升级时不标。不满足时保存被拒并点名那台上游<strong>服务器</strong>或那条上游<strong>组合线路</strong>：「上游服务器「…」不能放在共用的线路上（上游面板版本不支持，或上游给本面板的批发带限速）」；第一跳是上游位置时读「成品「…」的入口在上游，入口之后的线路不能共用」；节点选上游代理部署时，这家上游须已升到支持混合委托路径与委托链式规则的版本，落地节点须按凭据区分<strong>用户</strong>且不得带出口链段或开放可落地用途，即使管道末位置与落地节点在同一家上游或分属不同上游均可接续；节点选上游的<strong>成品节点</strong>或外部代理 URI 照旧被拒。</li>
+<li>入口之后每一段连续的上游中转，在上游只建一条归本面板的转发规则，每个位置占一个端口，由这件成品的全部<strong>用户</strong>共用，计入上游给本面板的每机规则数与端口数各一份，不按<strong>用户</strong>数计；第一位<strong>用户</strong>取得时建立，最后一位离开后撤回，中间<strong>用户</strong>增减、停服或额度用尽不动上游规则。上游确认之前或上游拒绝时，全部<strong>用户</strong>一起不下发，门户卡片分别读「该节点接入尚未就绪」「该节点暂无法开通接入」，上游确认或恢复后一起恢复；改<strong>线路段</strong>换了上游中转时，新的那一段确认之前全部<strong>用户</strong>同样暂停。成品列表展开行在已有<strong>用户</strong>建立共用线路时单列「上游共用段」，按每家上游一行读出管道跨度的「同步中」「在服」或「已拒绝：{原因}」（没有共用线路或不含上游中转时不显示），与持有人上游跨度汇总分开展示（买家独立落地跨度计入持有人汇总，不重复列进上游共用段）。含上游中转段或落在上游部署的共用成品不能写进联邦<strong>租户</strong>的批发<strong>套餐</strong>，也不进联邦<strong>租户</strong>的「全部」名册。</li>
+<li>落地选在上游代理部署时，管道本身仍归本面板主体，另为每位合资格<strong>用户</strong>在其成品实例规则上向落地所在上游建一条独立的落地跨度：上游在落地节点的共享监听口上为每位<strong>用户</strong>各铸一份独立凭据（不额外占用上游转发端口），并按管道末位置（本面板末跳或上游末位置）的出口地址限源；<strong>用户</strong>在门户成品卡片可单独轮换自己的落地凭据。管道跨度或这位<strong>用户</strong>的落地跨度任一未就绪或被上游拒绝时，这位<strong>用户</strong>整件扣发并读出原因；单人的落地跨度被上游拒绝只扣发这一位，不动其他<strong>用户</strong>与管道。这位<strong>用户</strong>在本面板被扣发（额度用尽、停服或成品停用）时，本面板会让上游停用他的落地跨度使旧凭据失效，恢复后上游重新启用，管道跨度全程不动。</li>
 <li>表单里本地就能判出的不合格形状（还是草稿、非协议交付、落地是外部代理 URI、首段是<strong>隧道线路</strong>、没有<strong>线路段</strong>，或仅有一跳的单服务器或单成员<strong>组合线路</strong>）：未勾选时复选框禁用并在下方写出原因；已勾选后再把草稿改到不合格形状时，复选框保持可取消勾选，保存按钮禁用，直到修回合格形状或取消勾选。</li>
 <li>其余条件（落地协议能否按凭据区分<strong>用户</strong>、<strong>组合线路</strong>展开后的实际跳数、<strong>服务器</strong>是否动态出口、agent 是否支持按来源放行或本机投递按来源放行）在保存时由服务端核对，不满足则拒绝保存并在复选框下方显示原因，点名成品或对应<strong>服务器</strong>。没有<strong>用户</strong>持有时编辑线路段，以及后续有新<strong>用户</strong>取得这件成品时，服务端都会复核这些条件。</li>
 </ul>
 <h3 id="用户一侧的条件">用户一侧的条件</h3>
-<p>入口之后的线路由全体<strong>用户</strong>共用，无法对单个<strong>用户</strong>或单个<strong>租户</strong>单独限速或做不同的协议过滤。以下任一情形视为不合资格：</p>
+<p>入口之后的线路由全体<strong>用户</strong>共用，无法按单个<strong>用户</strong>限速（批发<strong>套餐</strong>的限速也是对<strong>租户</strong>的每位<strong>用户</strong>各自生效），也无法做不同的协议过滤。以下任一情形视为不合资格：</p>
 <ul>
 <li><strong>用户</strong>持有这件成品的零售<strong>套餐</strong>带限速；</li>
 <li><strong>用户</strong>所属<strong>租户</strong>卖这件成品的批发<strong>套餐</strong>带限速；</li>
@@ -1137,32 +1207,34 @@
 <h3 id="切换共享方式">切换共享方式</h3>
 <p>成品已有<strong>用户</strong>持有时，编辑弹窗里的复选框禁用并提示「已有用户持有，不能直接更改共享方式。」，下方出现「切换共享方式」按钮（仅平台管理员可见；镜像成品不可切换；命令行对应 <code>weirctl call AdminService/PreviewProductSharingSwitch</code> 与 <code>AdminService/SwitchProductSharing</code>，Telegram bot 不开放切换）。没有<strong>用户</strong>持有时没有这个按钮，直接在表单里勾选或取消后保存。</p>
 <ul>
-<li>点「切换共享方式」打开确认框，每次打开都会重新预检，列出：切换方向与受影响的<strong>用户</strong>数（切成共用时只算保留实例、进入共用线路的<strong>用户</strong>）；切成共用时，经「全部成品」范围持有且不合资格、切换后将暂不提供的<strong>用户</strong>清单与原因；入口之后各台<strong>服务器</strong>的端口变化（切成共用时每台放出多少个端口；切回独占时每台需要多少个、空闲多少个、不够时列出缺口）。</li>
+<li>点「切换共享方式」打开确认框，每次打开都会重新预检，列出：切换方向与受影响的<strong>用户</strong>数（切成共用时只算保留实例、进入共用线路的<strong>用户</strong>）；切成共用时，经「全部成品」范围持有且不合资格、切换后将暂不提供的<strong>用户</strong>清单与原因；入口之后各台本面板<strong>服务器</strong>的端口变化（切成共用时每台放出多少个端口；切回独占时每台需要多少个、空闲多少个、不够时列出缺口）。含上游成员时，确认框另写明切换后上游那一段要重新建立，建好之前这件成品对全部<strong>用户</strong>暂停；切回独占时端口清单只列本面板<strong>服务器</strong>，并写明上游<strong>服务器</strong>的端口由上游判，不足的<strong>用户</strong>会暂不提供并显示原因。</li>
 <li>确认后一次写完：保留实例的每位<strong>用户</strong>的规则、入口<strong>服务器</strong>与端口、地址、凭据、订阅正文与已用量都不变，<strong>用户</strong>不用更新订阅。切成共用时，暂不提供清单里的<strong>用户</strong>实例随切换收回，订阅里不再有这条线；之后切回独占时，他们不计入切回独占预检的端口需求，切换完成后自动按独占持有人补回。</li>
 <li>两个方向对连接的影响不同：<ul>
-<li>独占切为共用：新连接可能在一两秒内失败后恢复；已建立的连接停止传输但不会立即关闭，需等客户端超时或保活失败后重连（没有超时的长连接会一直挂着）。</li>
-<li>共用切回独占：新连接正常建立，已建立的连接不会中断。</li>
+<li>独占切为共用：纯本地成品的新连接可能在一两秒内失败后恢复；已建立的连接停止传输但不会立即关闭，需等客户端超时或保活失败后重连（没有超时的长连接会一直挂着）。</li>
+<li>共用切回独占：纯本地成品的新连接正常建立，已建立的连接不会中断。</li>
+<li>含上游成员的成品双向切换都在同一写事务内撤掉旧上游映射并按目标方式新建（独占切共用时撤掉每位持有人的按人规则、建立一条归本面板的共用规则；共用切独占时撤掉共用规则、为每位持有人各建一条按人规则）：新映射在上游确认落账前，这件成品对全部<strong>用户</strong>暂停（门户卡片读「该节点接入尚未就绪」），落账后一起恢复。切回独占时，上游<strong>服务器</strong>端口不够的持有人在上游被拒并只停那几位（展开行持有人汇总与门户卡片显示原因），其余持有人照常在服。</li>
 </ul>
 </li>
-<li>以下情形整件拒绝、库中数据不变（确认框呈拒因且不能确认；若预检之后持有人、暂不提供名单或原因、入口之后的<strong>服务器</strong>或共享方式发生变化，提交时旧确认码被拒并自动重新预检）：<ul>
-<li>切回独占时，入口之后任一台<strong>服务器</strong>空闲端口不够（确认框逐台列出缺口，拒因点名首台缺口<strong>服务器</strong>）；</li>
+<li>以下情形整件拒绝、库中数据不变（确认框呈拒因且不能确认；若预检之后持有人、暂不提供名单或原因、入口之后的<strong>服务器</strong>、上游重建状态或共享方式发生变化，提交时旧确认码被拒并自动重新预检）：<ul>
+<li>切回独占时，入口之后任一台本面板<strong>服务器</strong>空闲端口不够（确认框逐台列出缺口，拒因点名首台缺口<strong>服务器</strong>）；</li>
 <li>有持有人的线路还没按成品当前设置生效，或线路形状与成品当前定义不一致（例如<strong>套餐</strong>刚到期尚未回收实例、许可限制导致编辑留旧等，点名该<strong>用户</strong>）；</li>
-<li>切成共用时，成品自身不再满足共用条件、有按名字授予的持有人不合资格，或有未经下游面板确认可共用的联邦委托持有人（含暂时没有实例的委托准入，见<a href="../tenants.html#切换已委托成品的共享方式">租户 › 切换已委托成品的共享方式</a>）。</li>
+<li>切成共用时，成品自身不再满足共用条件（含入口在上游、上游中转位置未标可作共用中转等）、有按名字授予的持有人不合资格，或有未经下游面板确认可共用的联邦委托持有人（含暂时没有实例的委托准入，见<a href="../tenants.html#切换已委托成品的共享方式">租户 › 切换已委托成品的共享方式</a>）。</li>
 </ul>
 </li>
 </ul>
 <h3 id="共用线路故障与维护">共用线路故障与维护</h3>
 <ul>
 <li>入口之后的共用线路上任一跳出问题（例如某台<strong>服务器</strong>停用、两跳之间的互联停用、某台<strong>服务器</strong>的 agent 失去按来源放行能力），全体持有人在控制台<strong>线路实例</strong>、门户卡片与订阅省略记录里读到同一个原因（路径级故障如<strong>服务器</strong>停用时入口一并停发）；问题消除后全体自动恢复。</li>
-<li>这与单个<strong>用户</strong>的停服分开：单独一位<strong>用户</strong>停用、<strong>套餐</strong>暂停、到期或额度用尽时，只扣他自己的入口，入口之后的共用线路与这件成品的其他<strong>用户</strong>不受影响。</li>
+<li>这与单个<strong>用户</strong>的停服分开：单独一位<strong>用户</strong>停用、<strong>套餐</strong>暂停、到期或额度用尽时，只扣他自己的入口（落地在上游代理部署时同步让上游停用这位<strong>用户</strong>的独立落地跨度，恢复后上游重新启用），入口之后的共用线路与这件成品的其他<strong>用户</strong>不受影响。</li>
 <li>停用或删除入口之后的<strong>服务器</strong>、停用相关互联时，确认框会列出受影响的这件成品规则与共用跳；删除被共用线路钉住的<strong>服务器地址</strong>同样被拒并点名这件成品。</li>
-<li>给<strong>租户</strong>批发<strong>套餐</strong>设了每台服务器的转发端口数上限时，入口之后共用的成品在入口之后的每台<strong>服务器</strong>上仍为每位持有人各算这家<strong>租户</strong>的一个名额，不因共用绕过租户端口上限。</li>
+<li>给<strong>租户</strong>批发<strong>套餐</strong>设了每台服务器的转发端口数上限时，入口之后共用的成品在入口之后的每台本面板<strong>服务器</strong>上仍为每位持有人各算这家<strong>租户</strong>的一个名额，不因共用绕过租户端口上限。</li>
 </ul>
 <h3 id="计费与估算">计费与估算</h3>
 <ul>
 <li><strong>用户</strong>的<strong>套餐</strong>额度与成品自身上限仍只按这位<strong>用户</strong>在入口<strong>服务器</strong>上的流量扣量，与独占成品口径相同，不会因共用多扣或少扣；落地一侧仍按各人凭据单独记实测流量。</li>
 <li>入口之后的<strong>服务器</strong>上不再有按人区分的实测流量：<strong>用户</strong>零售<strong>套餐</strong>与所属<strong>租户</strong>批发<strong>套餐</strong>在这些<strong>服务器</strong>上的成本账，改按该<strong>用户</strong>入口那一窗的流量、照各台<strong>服务器</strong>自己的计费方向估算；<strong>套餐</strong>给这些<strong>服务器</strong>设的<strong>服务器上限</strong>也按这份估算触发（越线只停这位<strong>用户</strong>自己的入口，不影响共用线路上的其他人），触发时刻可能比实际流经量略早或略晚。</li>
 <li><strong>服务器</strong>自身的实测总流量只含实测、不含估算。</li>
+<li>入口之后放了上游中转时，上游把那几段的流量计入它给本面板的批发<strong>套餐</strong>（整件成品一份，不按<strong>用户</strong>）；本面板拉回后记在这件成品的线路成本上，不扣任何<strong>用户</strong>的额度。落地在上游代理部署时，上游把每位<strong>用户</strong>落地跨度的流量按各自的委托子用户计入批发<strong>套餐</strong>，本面板拉回后记在该<strong>用户</strong>实例规则的落地面成本账上，不扣<strong>用户</strong>零售额度，也不混入管道成本面。</li>
 <li>在用户详情的「可用服务器」页签，账期用量含估算部分的行标有「估算」徽标（仅标明含估算，不单列估算字节数；该页只列<strong>套餐</strong>直接覆盖或有覆盖设置的<strong>服务器</strong>，只经成品持有的<strong>用户</strong>在该页没有对应行）。</li>
 <li>切换共享方式不动已记的流量；切换前后的边界上，入口之后各<strong>服务器</strong>的成本行可能有一个采样周期的出入，<strong>用户</strong>的<strong>套餐</strong>额度不受影响。</li>
 </ul>
@@ -1218,7 +1290,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"成品节点","level":"4.7.3","depth":2,"next":{"title":"公共节点与自建节点","level":"4.7.4","depth":2,"path":"console/proxy-endpoints/public.md","ref":"console/proxy-endpoints/public.md","articles":[]},"previous":{"title":"部署与应用态","level":"4.7.2","depth":2,"path":"console/proxy-endpoints/deployments.md","ref":"console/proxy-endpoints/deployments.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.57"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/proxy-endpoints/products.md","mtime":"2026-12-18T00:47:15.783Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-19T04:00:42.727Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"成品节点","level":"4.7.3","depth":2,"next":{"title":"公共节点与自建节点","level":"4.7.4","depth":2,"path":"console/proxy-endpoints/public.md","ref":"console/proxy-endpoints/public.md","articles":[]},"previous":{"title":"部署与应用态","level":"4.7.2","depth":2,"path":"console/proxy-endpoints/deployments.md","ref":"console/proxy-endpoints/deployments.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.61"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/proxy-endpoints/products.md","mtime":"2026-12-20T15:59:04.929Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-21T14:26:15.234Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

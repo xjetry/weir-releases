@@ -384,7 +384,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.3" data-path="servers/access-mask.html">
+        <li class="chapter " data-level="4.6.3" data-path="servers/shared-listeners.html">
+            
+                <a href="servers/shared-listeners.html">
+            
+                    
+                    共享监听
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.6.4" data-path="servers/access-mask.html">
             
                 <a href="servers/access-mask.html">
             
@@ -397,7 +410,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.4" data-path="servers/bulk.html">
+        <li class="chapter " data-level="4.6.5" data-path="servers/bulk.html">
             
                 <a href="servers/bulk.html">
             
@@ -981,6 +994,32 @@
             
         </li>
     
+        <li class="chapter " data-level="6.1.9" data-path="../reference/protocols/hysteria2.html">
+            
+                <a href="../reference/protocols/hysteria2.html">
+            
+                    
+                    Hysteria2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="6.1.10" data-path="../reference/protocols/tuic.html">
+            
+                <a href="../reference/protocols/tuic.html">
+            
+                    
+                    TUIC
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -1179,7 +1218,7 @@
 <td>限速</td>
 <td>否</td>
 <td>不限</td>
-<td>单位 Mbps。转发面全部生效；代理面只对能按用户分端口的协议生效，表单旁的提示按当前协议列出是哪几种。带限速的套餐不能使用入口之后共用的<strong>成品节点</strong>（按名字授予时写入被拒，经「全部成品」范围持有时按件暂不提供），见<a href="proxy-endpoints/products.html#用户一侧的条件">成品节点 › 用户一侧的条件</a>。</td>
+<td>单位 Mbps。转发面全部生效，内核转发规则按上传与下载合计，见<a href="servers/#内核转发规则的限速">服务器 › 内核转发规则的限速</a>；代理面只对能按用户分端口的协议生效，表单旁的提示按当前协议列出是哪几种。签给<strong>租户</strong>的批发<strong>套餐</strong>上的限速是这家<strong>租户</strong>每位用户各自的上限：手工<strong>租户</strong>的子用户取自己<strong>套餐</strong>的限速与批发限速里小的那个；联邦<strong>租户</strong>的每位委托子用户在本面板上的转发规则、<strong>成品节点</strong>与代理面各按批发限速，下游面板的转发规则不按它限速，见<a href="tenants.html#联邦租户与入口之后共用的成品节点">租户 › 联邦租户与入口之后共用的成品节点</a>。带限速的套餐不能使用入口之后共用的<strong>成品节点</strong>（按名字授予时写入被拒，经「全部成品」范围持有时按件暂不提供），见<a href="proxy-endpoints/products.html#用户一侧的条件">成品节点 › 用户一侧的条件</a>。</td>
 </tr>
 <tr>
 <td>每服务器规则数上限</td>
@@ -1364,7 +1403,7 @@
 <ul>
 <li>倍率最小 0.01、最大 100，不能为 0：零倍率让每笔扣量都是零，有限的额度永远用不完，等于不设上限。不设上限只有一种写法，上限填 0。</li>
 <li>实际计费的倍率是<strong>授权体倍率</strong>乘<strong>套餐倍率</strong>；两层分开填，空着的那一层<strong>继承</strong>。</li>
-<li>同一用户下，一台<strong>服务器</strong>在任意时刻至多被一份<strong>套餐</strong>覆盖；前一份到期的那一刻接上后一份不算重叠。编辑模板时若某个跟随<strong>套餐</strong>会与同一用户的另一份<strong>套餐</strong>撞上，保存被拒，并列出占用方；「让位并强制保存」后重叠交由读侧仲裁，覆盖范围窄的那份胜出，不撤销任何一方。</li>
+<li>同一用户下，一台<strong>服务器</strong>在任意时刻至多被一份<strong>套餐</strong>覆盖；前一份到期的那一刻接上后一份不算重叠。编辑模板时若某个跟随<strong>套餐</strong>会与同一用户的另一份<strong>套餐</strong>撞上，保存被拒，并列出占用方；「让位并强制保存」后重叠交由读侧仲裁，覆盖范围窄的那份胜出，不撤销任何一方。批发<strong>套餐</strong>重叠期间收紧胜出那份<strong>套餐</strong>的条款时，规则只暂停下发、不挡停，条款还原后自动恢复。</li>
 <li>每一类都选「全部」、上限为 0、有效时长留空的模板没有成本边界；用它建<strong>套餐</strong>时要勾选确认才能提交。</li>
 <li>停用模板只把它从下拉里藏起来，已由它建出的<strong>套餐</strong>照常工作。删除模板时要逐字输入名称，跟随它的<strong>套餐</strong>转为自定义。</li>
 <li>租户模板不承载<strong>公共节点</strong>；从含<strong>公共节点</strong>的<strong>套餐</strong>存为租户模板时，那几行不随模板，要由平台管理员在<strong>套餐</strong>里另行圈选。</li>
@@ -1421,7 +1460,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"套餐模板","level":"4.3","depth":1,"next":{"title":"租户","level":"4.4","depth":1,"path":"console/tenants.md","ref":"console/tenants.md","articles":[]},"previous":{"title":"用户","level":"4.2","depth":1,"path":"console/users.md","ref":"console/users.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.57"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/plan-templates.md","mtime":"2026-12-18T00:47:15.783Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-19T04:00:42.727Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"套餐模板","level":"4.3","depth":1,"next":{"title":"租户","level":"4.4","depth":1,"path":"console/tenants.md","ref":"console/tenants.md","articles":[]},"previous":{"title":"用户","level":"4.2","depth":1,"path":"console/users.md","ref":"console/users.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.61"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/plan-templates.md","mtime":"2026-12-20T15:59:04.928Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-21T14:26:15.234Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

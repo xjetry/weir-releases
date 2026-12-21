@@ -384,7 +384,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.3" data-path="../../console/servers/access-mask.html">
+        <li class="chapter " data-level="4.6.3" data-path="../../console/servers/shared-listeners.html">
+            
+                <a href="../../console/servers/shared-listeners.html">
+            
+                    
+                    共享监听
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.6.4" data-path="../../console/servers/access-mask.html">
             
                 <a href="../../console/servers/access-mask.html">
             
@@ -397,7 +410,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.4" data-path="../../console/servers/bulk.html">
+        <li class="chapter " data-level="4.6.5" data-path="../../console/servers/bulk.html">
             
                 <a href="../../console/servers/bulk.html">
             
@@ -981,6 +994,32 @@
             
         </li>
     
+        <li class="chapter " data-level="6.1.9" data-path="hysteria2.html">
+            
+                <a href="hysteria2.html">
+            
+                    
+                    Hysteria2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="6.1.10" data-path="tuic.html">
+            
+                <a href="tuic.html">
+            
+                    
+                    TUIC
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -1097,7 +1136,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="协议配置字段">协议配置字段</h1>
-<p>八种协议各自的参数、可承载的代理内核与安全模式，按声明表逐一列出。</p>
+<p>十种协议各自的参数、可承载的代理内核与安全模式，按声明表逐一列出。</p>
 <blockquote>
 <p>在哪里：网络 › 节点 › 协议配置</p>
 </blockquote>
@@ -1175,12 +1214,26 @@
 <td><code>socks5</code></td>
 <td>SOCKS5 密码</td>
 </tr>
+<tr>
+<td><a href="hysteria2.html">Hysteria2</a></td>
+<td>sing-box</td>
+<td><code>tls</code></td>
+<td><code>hy2</code></td>
+<td>Hysteria2 密码</td>
+</tr>
+<tr>
+<td><a href="tuic.html">TUIC</a></td>
+<td>sing-box</td>
+<td><code>tls</code></td>
+<td><code>tuic</code></td>
+<td>TUIC 的 UUID 与密码</td>
+</tr>
 </tbody>
 </table>
 <h3 id="公共参数">公共参数</h3>
 <h4 id="tcpfastopen">tcp_fast_open</h4>
 <p>可选，取值 <code>true</code> / <code>false</code>，默认 <code>true</code>。客户端感知：否。</p>
-<p>控制服务端传输控制协议监听套接字的快速打开，不是客户端连接方式。除 mieru 外，七种协议都读取此项；mieru 使用自己的套接字，不接受这个不会生效的参数。</p>
+<p>控制服务端传输控制协议监听套接字的快速打开，不是客户端连接方式。mieru、Hysteria2、TUIC 之外的七种协议都读取此项；mieru 使用自己的套接字，Hysteria2 与 TUIC 只听 <code>UDP</code>，都不接受这个不会生效的参数。</p>
 <h4 id="sniffing">sniffing</h4>
 <p>可选，取值 <code>true</code> / <code>false</code>，默认 <code>true</code>。仅 xray 的 VLESS 读取。客户端感知：否。</p>
 <p>控制入站目标嗅探与目标覆盖。sing-box 已移除入站嗅探字段，mbox 复用其渲染器；xray 的 Shadowsocks 与 SOCKS5 渲染器也不读取这个开关，不能给这些配置添加同名参数。</p>
@@ -1241,7 +1294,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"协议配置字段","level":"6.1","depth":1,"next":{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},"previous":{"title":"账户","level":"5.8","depth":1,"path":"portal/account.md","ref":"portal/account.md","articles":[]},"articles":[{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},{"title":"Shadowsocks","level":"6.1.2","depth":2,"path":"reference/protocols/shadowsocks.md","ref":"reference/protocols/shadowsocks.md","articles":[]},{"title":"Snell v5","level":"6.1.3","depth":2,"path":"reference/protocols/snell-v5.md","ref":"reference/protocols/snell-v5.md","articles":[]},{"title":"Snell v6","level":"6.1.4","depth":2,"path":"reference/protocols/snell-v6.md","ref":"reference/protocols/snell-v6.md","articles":[]},{"title":"mieru","level":"6.1.5","depth":2,"path":"reference/protocols/mieru.md","ref":"reference/protocols/mieru.md","articles":[]},{"title":"AnyTLS","level":"6.1.6","depth":2,"path":"reference/protocols/anytls.md","ref":"reference/protocols/anytls.md","articles":[]},{"title":"NaiveProxy","level":"6.1.7","depth":2,"path":"reference/protocols/naive.md","ref":"reference/protocols/naive.md","articles":[]},{"title":"SOCKS5","level":"6.1.8","depth":2,"path":"reference/protocols/socks5.md","ref":"reference/protocols/socks5.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.57"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/protocols/index.md","mtime":"2026-12-09T20:29:21.221Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-19T04:00:42.727Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"协议配置字段","level":"6.1","depth":1,"next":{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},"previous":{"title":"账户","level":"5.8","depth":1,"path":"portal/account.md","ref":"portal/account.md","articles":[]},"articles":[{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},{"title":"Shadowsocks","level":"6.1.2","depth":2,"path":"reference/protocols/shadowsocks.md","ref":"reference/protocols/shadowsocks.md","articles":[]},{"title":"Snell v5","level":"6.1.3","depth":2,"path":"reference/protocols/snell-v5.md","ref":"reference/protocols/snell-v5.md","articles":[]},{"title":"Snell v6","level":"6.1.4","depth":2,"path":"reference/protocols/snell-v6.md","ref":"reference/protocols/snell-v6.md","articles":[]},{"title":"mieru","level":"6.1.5","depth":2,"path":"reference/protocols/mieru.md","ref":"reference/protocols/mieru.md","articles":[]},{"title":"AnyTLS","level":"6.1.6","depth":2,"path":"reference/protocols/anytls.md","ref":"reference/protocols/anytls.md","articles":[]},{"title":"NaiveProxy","level":"6.1.7","depth":2,"path":"reference/protocols/naive.md","ref":"reference/protocols/naive.md","articles":[]},{"title":"SOCKS5","level":"6.1.8","depth":2,"path":"reference/protocols/socks5.md","ref":"reference/protocols/socks5.md","articles":[]},{"title":"Hysteria2","level":"6.1.9","depth":2,"path":"reference/protocols/hysteria2.md","ref":"reference/protocols/hysteria2.md","articles":[]},{"title":"TUIC","level":"6.1.10","depth":2,"path":"reference/protocols/tuic.md","ref":"reference/protocols/tuic.md","articles":[]}],"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.61"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/protocols/index.md","mtime":"2026-12-21T03:21:36.116Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-21T14:26:15.234Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

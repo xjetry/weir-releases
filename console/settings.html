@@ -384,7 +384,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.3" data-path="servers/access-mask.html">
+        <li class="chapter " data-level="4.6.3" data-path="servers/shared-listeners.html">
+            
+                <a href="servers/shared-listeners.html">
+            
+                    
+                    共享监听
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.6.4" data-path="servers/access-mask.html">
             
                 <a href="servers/access-mask.html">
             
@@ -397,7 +410,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.4" data-path="servers/bulk.html">
+        <li class="chapter " data-level="4.6.5" data-path="servers/bulk.html">
             
                 <a href="servers/bulk.html">
             
@@ -981,6 +994,32 @@
             
         </li>
     
+        <li class="chapter " data-level="6.1.9" data-path="../reference/protocols/hysteria2.html">
+            
+                <a href="../reference/protocols/hysteria2.html">
+            
+                    
+                    Hysteria2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="6.1.10" data-path="../reference/protocols/tuic.html">
+            
+                <a href="../reference/protocols/tuic.html">
+            
+                    
+                    TUIC
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -1103,19 +1142,20 @@
 </blockquote>
 <h2 id="页签">页签</h2>
 <ul>
-<li>账户与安全：当前登录身份、修改口令、两步验证（TOTP）、通行密钥，以及<strong>API 令牌</strong>——每枚定用途、权限上限（只读、只读（含凭据）、读写、读写与高危四档）与有效期（7、30、90、365 天，默认 30）。</li>
+<li>账户与安全：当前登录身份、修改口令、两步验证（TOTP）、通行密钥，以及<strong>API 令牌</strong>——每枚定用途、权限上限（只读、只读（含凭据）、读写、读写与高危四档；平台管理员另可签发独立的「仅指标」档，不排在权限梯子内，仅用于抓取前台 <code>/metrics</code> 指标，不能调用任何 API）与有效期（7、30、90、365 天，默认 30）。</li>
 <li>可选功能：逐项开关租户、跨面板联邦、域名与证书、自定义分流、WireGuard 隧道；另有「实验性特性」（显示高级参数）开关。</li>
 <li>网络与接入：发现令牌、对外下载基址、安装命令使用的控制面地址，以及出口探测目标。</li>
 <li>备份与通知：导出备份归档、R2 规则集分发、Telegram 通知。</li>
-<li>系统与更新：站点名称、计费时区、面板版本与升级、代理内核缓存，以及去许可证页的入口。</li>
+<li>系统与更新：站点名称、计费时区、订阅来源上限、面板版本与升级、代理内核缓存，以及去许可证页的入口。</li>
 </ul>
 <p>租户管理员登录时没有页签，只看到账户与安全这一部分。</p>
 <h2 id="注意">注意</h2>
 <ul>
 <li>修改口令成功后该账号的全部会话失效，要重新登录。<strong>API 令牌</strong>的明文只在生成时显示一次；每个账号最多 20 枚有效令牌，权限上限之上的调用一律被拒。</li>
-<li>关闭一项可选功能会让对应入口与接口不可用，占用的数据冻结而不删除；已配置的分流方案、<strong>证书</strong>与 DNS 绑定关闭后继续生效。WireGuard 隧道例外：关闭即撤下，所有<strong>隧道</strong>立即断开，配置与设备数据保留。许可不含的那一项，开了也无效。</li>
+<li>关闭一项可选功能会让对应入口与接口不可用，占用的数据冻结而不删除；已配置的分流方案、<strong>证书</strong>与 DNS 绑定关闭后继续生效。「自定义分流」只管自定义的那部分：关着时规则集、方案模板与用户自己的分流方案都不能新建或修改，门户里不显示分流页、「去分流」与用户自建的方案，内置方案照常可选，已发出的订阅链接照常生效。WireGuard 隧道例外：关闭即撤下，所有<strong>隧道</strong>立即断开，配置与设备数据保留。许可不含的那一项，开了也无效。</li>
 <li>控制面地址是<strong>服务器</strong>上的 agent 拨回面板用的地址，面板的证书只覆盖这些地址；列表不能删空，增删会立即重签证书，不中断已连接的<strong>服务器</strong>。</li>
 <li>备份归档含数据库快照与 CA 口令，等同面板全部机密。恢复或整机迁移：在目标机装好同版本面板、停掉服务后执行 <code>weir-panel backup import 归档文件</code>。</li>
+<li>设了订阅来源上限时，名额按拉取记录计。拉取记录在后台约每秒成批写入数据库：面板进程被强行终止（如 <code>kill -9</code>、断电）时，最近一两秒还没写入的记录会丢失，数据库写不进去期间积压的记录也一并丢失；重启后这些来源不占名额，空出的名额先到先得。正常停止面板时会先把积压的记录写入，写不进去的丢弃。积压的记录达到全局上限时（运行期指标 <code>weir_sub_pull_records_dropped_total{code="queue_full"}</code> 在涨），来源上限可能短暂多放行几个来源，积压写入之后照常拦截。</li>
 <li>计费时区决定自然月与周月账期的结算边界；改动只影响此后排定的边界，已排定的下一次结算不变。面板升级只替换面板本身并同步 agent 产物，各<strong>服务器</strong>上的 agent 还要在<strong>服务器</strong>列表单独推送。</li>
 <li>代理内核缓存在设置页按 <code>amd64</code> / <code>arm64</code> 各保留一份机队版本；重新下载替换机队缓存后，已装该核、同架构且未钉版的<strong>服务器</strong>会在一分钟内自动换到新版本并重启该核，下载前页面会提示波及台数以及该版本对哪些出站协议未经验证。已单独钉版的<strong>服务器</strong>不随机队缓存变化，可在<strong>服务器</strong>详情或命令页查看钉版状态、重新推送或点「回到机队版本」解除钉版；解除钉版后，这台<strong>服务器</strong>会在约一分钟内自动换回当前机队版本并重启该代理内核。</li>
 </ul>
@@ -1133,6 +1173,16 @@
 <li>安装脚本由本面板按请求动态生成（含面板地址与摘要），所以该基址须是本面板 <code>/download/</code> 的反代；只托管静态文件的镜像取不到脚本。</li>
 <li>已注册<strong>服务器</strong>后续的 Agent 与 Proxy Core 更新走控制口（mTLS），不依赖这里。</li>
 </ul>
+<h2 id="从外部抓指标">从外部抓指标</h2>
+<p>要从别的机器用 Prometheus 等采集器抓取面板运行期指标，只需两步：</p>
+<ol>
+<li>签发「仅指标」令牌：平台管理员在「系统 › 设置 › 账户与安全」点击「生成令牌」，选独立用途里的「仅指标」；或在面板所在机器执行 <code>weir-panel admin token create --username &lt;管理员用户名&gt; --label prometheus --max-effect METRICS --ttl 90d</code>。</li>
+<li><p>配置采集器：在采集任务里填写面板前台地址（<code>https://panel.example.com</code>）、抓取路径 <code>/metrics</code>，以及 <code>Authorization: Bearer &lt;明文令牌&gt;</code>（Prometheus 配置里写 <code>authorization.credentials</code> 或 <code>authorization.credentials_file</code>）。</p>
+</li>
+<li><p>前台 <code>/metrics</code> 只认「仅指标」档令牌，效果梯子上的四档令牌与会话 Cookie 一律返回 401；「仅指标」令牌也调用不了任何 RPC 或订阅路径。</p>
+</li>
+<li>本机回环诊断监听（<code>panel.conf</code> 中的 <code>diag-addr</code>）行为不变：配置回环地址后仍在诊断端口提供无鉴权的 <code>/metrics</code> 与 <code>/debug/pprof/</code>，前台端口始终不暴露 pprof。</li>
+</ol>
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="license.html">许可证</a></li>
@@ -1184,7 +1234,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"设置","level":"4.14","depth":1,"next":{"title":"许可证","level":"4.15","depth":1,"path":"console/license.md","ref":"console/license.md","articles":[]},"previous":{"title":"日志","level":"4.13","depth":1,"path":"console/logs.md","ref":"console/logs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.57"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/settings.md","mtime":"2026-12-18T13:32:25.769Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-19T04:00:42.727Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"设置","level":"4.14","depth":1,"next":{"title":"许可证","level":"4.15","depth":1,"path":"console/license.md","ref":"console/license.md","articles":[]},"previous":{"title":"日志","level":"4.13","depth":1,"path":"console/logs.md","ref":"console/logs.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.61"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"console/settings.md","mtime":"2026-12-21T03:21:36.115Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-21T14:26:15.234Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

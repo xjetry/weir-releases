@@ -384,7 +384,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.3" data-path="../console/servers/access-mask.html">
+        <li class="chapter " data-level="4.6.3" data-path="../console/servers/shared-listeners.html">
+            
+                <a href="../console/servers/shared-listeners.html">
+            
+                    
+                    共享监听
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.6.4" data-path="../console/servers/access-mask.html">
             
                 <a href="../console/servers/access-mask.html">
             
@@ -397,7 +410,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.4" data-path="../console/servers/bulk.html">
+        <li class="chapter " data-level="4.6.5" data-path="../console/servers/bulk.html">
             
                 <a href="../console/servers/bulk.html">
             
@@ -981,6 +994,32 @@
             
         </li>
     
+        <li class="chapter " data-level="6.1.9" data-path="../reference/protocols/hysteria2.html">
+            
+                <a href="../reference/protocols/hysteria2.html">
+            
+                    
+                    Hysteria2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="6.1.10" data-path="../reference/protocols/tuic.html">
+            
+                <a href="../reference/protocols/tuic.html">
+            
+                    
+                    TUIC
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -1104,16 +1143,18 @@
 <h2 id="升级与保留数据">升级与保留数据</h2>
 <ul>
 <li>升级前先导出备份，并核对目标发布的升级前提；旧库不一定能直接升到任意版本，数据库比程序新时也不能直接降级打开。</li>
-<li>从 schema 103 的发布起，面板承载落后目标发布不超过 16 个 schema 版本（schema 127 的发布为 17 个，schema 128 的发布为 18 个，schema 129 的发布为 19 个，schema 130 的发布为 20 个，schema 131 的发布为 21 个，schema 132 的发布为 22 个，schema 133 的发布为 23 个，schema 134 的发布为 24 个，schema 135 的发布为 25 个，schema 136 的发布为 26 个，schema 137 的发布为 27 个，schema 138 的发布为 28 个，schema 139 的发布为 29 个，schema 140 的发布为 30 个，schema 141 的发布为 31 个，schema 142 的发布为 32 个，schema 143 的发布为 33 个，schema 144 的发布为 34 个，schema 145 的发布为 35 个，schema 146 的发布为 36 个，schema 147 的发布为 37 个，schema 148 的发布为 38 个，schema 149 的发布为 39 个，schema 150 的发布为 40 个，schema 151 的发布为 41 个，schema 152 的发布为 42 个，schema 153 的发布为 43 个，schema 154 的发布为 44 个，schema 155 的发布为 45 个，schema 156 的发布为 46 个，schema 157 的发布为 47 个，schema 158 的发布为 48 个，schema 159 的发布为 49 个，schema 160 的发布为 50 个，schema 161 的发布为 51 个，schema 162 的发布为 52 个，schema 163 的发布为 53 个，schema 164 的发布为 54 个，schema 165 的发布为 55 个，schema 166 的发布为 56 个，schema 167 的发布为 57 个，schema 168 的发布为 58 个，schema 169 的发布为 59 个，schema 170 的发布为 60 个，schema 171 的发布为 61 个，schema 172 的发布为 62 个，schema 173 的发布为 63 个，schema 174 的发布为 64 个，schema 175 的发布为 65 个，schema 176 的发布为 66 个）、且不早于 schema 99 的库：schema 114 与 115 的发布承载 schema 99 及以后，v1.0.3-dev.35 及以后的发布建的库都能直接升上去；schema 116 起满 16 格并随版本号前移：schema 116 的发布承载 schema 100 及以后，schema 117 的发布承载 schema 101 及以后，schema 118 的发布承载 schema 102 及以后，schema 119 的发布承载 schema 103 及以后，schema 120 的发布承载 schema 104 及以后，schema 121 的发布承载 schema 105 及以后，schema 122 的发布承载 schema 106 及以后，schema 123 的发布承载 schema 107 及以后，schema 124 的发布承载 schema 108 及以后，schema 125 的发布承载 schema 109 及以后，schema 126 的发布承载 schema 110 及以后，schema 127 到 176 的发布仍承载 schema 110 及以后，v1.0.3-dev.35 / dev.36（schema 99）及 schema 100–109（含 v1.0.3-dev.37 到 dev.42）建的库要先升到落在对应中间窗口内的发布（schema 99–101 挑 v1.0.3-dev.43；schema 102 可先升到 v1.0.3-dev.44；schema 103 到 109 可先升到 v1.0.3-dev.45），再升上去。更老的库启动会被拒绝，并提示先用哪个 schema 版本区间内的中间发布升一次；按发布说明里的「schema N」挑区间里最新的那个中间发布先升，再升到目标发布。schema 95 的发布（v1.0.3-dev.24）及更早的发布能把任何更老的库一次带到自己的版本；schema 96 到 102 的发布（v1.0.3-dev.25 到 v1.0.3-dev.39）只承载落后自己不超过 3 个版本的库。备份归档导入受同样限制，先在中间发布上导入并启动，再导出给目标发布。</li>
+<li>从 schema 103 的发布起，面板承载落后目标发布不超过 16 个 schema 版本（schema 127 的发布为 17 个，schema 128 的发布为 18 个，schema 129 的发布为 19 个，schema 130 的发布为 20 个，schema 131 的发布为 21 个，schema 132 的发布为 22 个，schema 133 的发布为 23 个，schema 134 的发布为 24 个，schema 135 的发布为 25 个，schema 136 的发布为 26 个，schema 137 的发布为 27 个，schema 138 的发布为 28 个，schema 139 的发布为 29 个，schema 140 的发布为 30 个，schema 141 的发布为 31 个，schema 142 的发布为 32 个，schema 143 的发布为 33 个，schema 144 的发布为 34 个，schema 145 的发布为 35 个，schema 146 的发布为 36 个，schema 147 的发布为 37 个，schema 148 的发布为 38 个，schema 149 的发布为 39 个，schema 150 的发布为 40 个，schema 151 的发布为 41 个，schema 152 的发布为 42 个，schema 153 的发布为 43 个，schema 154 的发布为 44 个，schema 155 的发布为 45 个，schema 156 的发布为 46 个，schema 157 的发布为 47 个，schema 158 的发布为 48 个，schema 159 的发布为 49 个，schema 160 的发布为 50 个，schema 161 的发布为 51 个，schema 162 的发布为 52 个，schema 163 的发布为 53 个，schema 164 的发布为 54 个，schema 165 的发布为 55 个，schema 166 的发布为 56 个，schema 167 的发布为 57 个，schema 168 的发布为 58 个，schema 169 的发布为 59 个，schema 170 的发布为 60 个，schema 171 的发布为 61 个，schema 172 的发布为 62 个，schema 173 的发布为 63 个，schema 174 的发布为 64 个，schema 175 的发布为 65 个，schema 176 的发布为 66 个，schema 177 的发布为 67 个，schema 178 的发布为 68 个，schema 179 的发布为 69 个，schema 180 的发布为 70 个，schema 181 的发布为 71 个，schema 182 的发布为 72 个，schema 183 的发布为 73 个，schema 184 的发布为 74 个，schema 185 的发布为 75 个，schema 186 的发布为 76 个，schema 187 的发布为 77 个，schema 188 的发布为 78 个，schema 189 的发布为 79 个，schema 190 的发布为 80 个，schema 191 的发布为 81 个，schema 192 的发布为 82 个，schema 193 的发布为 83 个，schema 194 的发布为 84 个）、且不早于 schema 99 的库：schema 114 与 115 的发布承载 schema 99 及以后，v1.0.3-dev.35 及以后的发布建的库都能直接升上去；schema 116 起满 16 格并随版本号前移：schema 116 的发布承载 schema 100 及以后，schema 117 的发布承载 schema 101 及以后，schema 118 的发布承载 schema 102 及以后，schema 119 的发布承载 schema 103 及以后，schema 120 的发布承载 schema 104 及以后，schema 121 的发布承载 schema 105 及以后，schema 122 的发布承载 schema 106 及以后，schema 123 的发布承载 schema 107 及以后，schema 124 的发布承载 schema 108 及以后，schema 125 的发布承载 schema 109 及以后，schema 126 的发布承载 schema 110 及以后，schema 127 到 194 的发布仍承载 schema 110 及以后，v1.0.3-dev.35 / dev.36（schema 99）及 schema 100–109（含 v1.0.3-dev.37 到 dev.42）建的库要先升到落在对应中间窗口内的发布（schema 99–101 挑 v1.0.3-dev.43；schema 102 可先升到 v1.0.3-dev.44；schema 103 到 109 可先升到 v1.0.3-dev.45），再升上去。更老的库启动会被拒绝，并提示先用哪个 schema 版本区间内的中间发布升一次；按发布说明里的「schema N」挑区间里最新的那个中间发布先升，再升到目标发布。schema 95 的发布（v1.0.3-dev.24）及更早的发布能把任何更老的库一次带到自己的版本；schema 96 到 102 的发布（v1.0.3-dev.25 到 v1.0.3-dev.39）只承载落后自己不超过 3 个版本的库。备份归档导入受同样限制，先在中间发布上导入并启动，再导出给目标发布。</li>
 <li>面板升级数据库时先在库文件旁边的副本上升级，成功后才换上，换下来的原库留作升级前备份（库文件旁的 <code>&lt;库名&gt;.pre-upgrade-v&lt;旧版本号&gt;-&lt;时刻&gt;.bak</code>，只留最近一份）。库所在目录磁盘空间不够做副本，或库文件换不了（例如库文件本身是挂载点）时，面板改在原库上直接升级，日志里有一行「这次升级没有升级前备份」：这种升级不留自动的升级前备份，途中失败时已做完的步骤会留在库里，升级前的版本可能打不开它，只能用升级前自己导出的备份恢复。</li>
 <li>在面板版本区域点击「检查更新」，确认目标后点击「立即更新」。面板会替换自身、同步 agent 程序产物并重启；服务器上的 agent 程序仍须到服务器列表单独推送。若产物同步失败，先补齐再推送，避免机器拿到旧版本。</li>
 <li>面板升级后、服务器上的 agent 升级前，按端口扇出的协议上端口不在首选位的用户在那台服务器上暂不下发，agent 升级后自动恢复，见<a href="../reference/protocols/">协议参考</a>；面板升完尽快推送 agent。</li>
 <li>升到 schema 124 的发布时，若库里同一处按端口扇出的部署上有两位用户按升级前的端口公式算出同一个端口（旧版本在两人都还没再被写到时会留下这种状态，例如租户到了开始时间、其间面板没有写入），启动会拒绝升级并逐对点名（部署、两位用户、端口）。这次启动不改动数据库文件，升级前的版本照常能打开它：先切回升级前的版本，对每一对里任一位用户做一次普通编辑（例如改一下套餐备注，或停用后再启用），旧版本会在这次写入里让其中一位换到空端口、另一位不动（只改用户资料上的备注不算，要写到套餐或启停用户），之后再升级。</li>
 <li>升到 schema 161 时，如果同一台服务器的公网端口或同一条隧道的 VIP 端口被重复占用（包括端口段重叠），或者端口记录缺少关联对象、端口范围无效，面板会拒绝升级。升级前可用新版本的 <code>weir-panel diagnose --json</code> 查看 <code>pending_schema_refusals</code>，按提示中的标识和端口号定位问题。拒绝升级时数据库文件没有改动，换回升级前的版本即可启动面板。调整冲突的端口或修正异常记录后，再次检查并升级。</li>
-<li>升到 schema 176 的发布时，面板把每位用户订阅里服务器直连与仅落地两类节点在 schema 174 补入口名之前的名字，存成这位用户这一行的自定义名称：只存与现在默认名不同的行，用户已经改过名的行不动，所以升级前后订阅正文里的节点名不变。之后运营者改入口名，这些行不再跟着变；用户在门户<a href="../portal/proxy-endpoints.html">节点</a>页对这一行点「恢复默认名」即改用现在的默认名。只经租户转授获得、订阅里只显示协议的服务器不存。升级时账号或套餐已到期、被停用的用户，订阅此刻是空的，升级后照样是空的；这一步按他手上的套餐把他当作在服算出这些名字照样存下，之后给他或他的套餐续期、恢复，他读到的名字与上次在服时相同。套餐暂停、额度用尽、套餐未开始的用户本来就读得到自己的节点，按在服的用户处理。存不到的有三类，读到的是现在的默认名：续期时换成了另一张套餐、持有的节点与原来不同的；升级之后才新获授的节点；升级时在服的用户名下另一张已到期套餐里的节点（那张套餐之后再续期）。升级日志里 <code>schema step kept subscription line names</code> 那一行依次给出：存了名字的用户数与行数（<code>users</code>、<code>rows</code>），其中升级时不在服的用户数与行数（<code>out_of_service_users</code>、<code>out_of_service_rows</code>），以及没存的行数——用户已改过名（<code>kept_custom</code>）、只经转授（<code>masked</code>）、算不出原来的名字（<code>unknown</code>）、原来的名字与默认名相同（<code>same</code>）、原来的名字超长或带不可见字符（<code>invalid</code>）、这位用户的改名条数已到 1024 条上限（<code>over_cap</code>，按行标识排序存到上限为止）；<code>users_unread</code> 是读订阅时出错的用户数（不在服不算），不为 0 时按日志里的用户再查。</li>
+<li>升到 schema 189 的发布时，面板把本面板每个部署占的端口改记成它的协议实际监听的传输：VLESS、Snell、AnyTLS、NaiveProxy、SOCKS5 与传输为 TCP 的 mieru 只记 TCP，传输为 UDP 的 mieru 只记 UDP，Shadowsocks 两种都记。这一步只改记法，哪些端口能用、哪些部署能建都与升级前相同。升级日志里 <code>schema step recorded each local deployment port lease on the transports its protocol listens on</code> 那一行给出改成只记一种传输的部署数（<code>narrowed</code>）、照旧两种都记的部署数（<code>both</code>）与算不出传输、照旧两种都记的条数（<code>unresolved</code>）。</li>
+<li>升到 schema 193 的发布时，本地租户的用户（含租户管理员自己的套餐）订阅里，租户在零售套餐上没给入口取名的服务器直连与仅落地两类节点，改读租户批发套餐上这台服务器的入口名：schema 176 那一步为这些行存下的升级前名字（自定义名称）清掉，之后跟着批发入口名变。只清仍等于那一步存下的名字的行：用户自己改过名的行，以及升级之后服务器或部署改过名、同一台服务器上增减过协议配置因而算不回原来名字的行，原样保留。租户在零售套餐上给入口取了名的行、平台用户与联邦租户的用户不动。升级日志里 <code>schema step cleared custom subscription line names</code> 那一行给出清了名字的用户数与行数（<code>users</code>、<code>rows</code>）、读批发入口名但名字对不上而保留的行数（<code>diverged</code>），<code>users_unread</code> 是读不出订阅的用户数，不为 0 时按日志里的用户再查。</li>
 <li>连着上游面板或下游面板的面板，先看发版说明里的联邦协议号。协议号变了的发布，上下游要升到同一协议号，建议先升下游、再升上游，两边间隔尽量短；协议号不一致期间同步与用量拉取暂停，见<a href="../console/providers.html#注意">上游面板</a>。协议号没变的发布，上下游可以先后升级，期间同步照常。</li>
 <li>入口之后共用的成品节点委托给下游面板这项功能不改联邦协议号（仍是 2），上下游可以先后升级。建议先升下游、再升上游：下游升级后第一次启动会把已有的委托映射排进后台队列，等上游确认这项功能后补报共用确认，所以上游一升级、下一轮目录同步时就对齐；反过来先升上游，下游升级之前，持有独占成品的下游用户会挡住上游把这件成品切成共用。混跑期间各种版本组合看得见的结果见<a href="../console/providers.html#版本组合">上游面板 › 版本组合</a>。</li>
 <li>上游面板回退（用原版本和升级前的备份）之前，先让委托子用户不再持有入口之后共用的成品：把这些成品切回独占，或请下游把它们从用户的套餐里去掉，等下游的委托映射读作已同步再回退。旧版本不让委托子用户持有共用成品，升级前的备份里也没有升级之后为他们建的实例。切回独占时入口之后有服务器空闲端口不够会被整件拒绝，这时只能请下游去掉这件成品，否则不能保证回退后这些用户照常使用。下游面板回退后与上游按「新 / 旧」组合互通：它的用户不再取得入口之后共用的成品，独占成品照常。</li>
+<li>上游面板回退到不支持组合线路作转发规则一段的版本之前，请下游先删掉用到这家上游镜像组合线路的转发规则。回退后上游不再为这类规则转发，下游规则详情的同步状态停在「待更新」、最近错误读「上游应答格式异常」，规则本身不显示停发原因；回退之后下游再建这类规则会被当场拒绝。</li>
 <li>备份与迁移区域的「导出备份归档」下载数据库快照、证书颁发机构口令与 <code>panel.conf</code> 参考副本；归档等同面板全部机密，必须按私钥保管和传输。</li>
 <li>恢复时，在目标机安装同版本面板并停止服务，再执行 <code>weir-panel backup import 归档文件</code>；配置副本是迁移参考，不应把旧机监听地址直接视为新机可用地址。</li>
 <li>连着上游面板的面板从较早的备份恢复后，备份之后对委托转发规则做的修改不会保留：上游的规则会被改回备份里的样子，期间短暂停止转发；备份之后改过中转跳服务器地址的规则，恢复后在编辑表单里明确选一次服务器地址并保存，见<a href="../console/providers.html#注意">上游面板</a>。</li>
@@ -1168,7 +1209,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"升级与备份","level":"2.6","depth":1,"next":{"title":"服务器、节点、线路","level":"3.1","depth":1,"path":"concepts/server-proxy-endpoint-route.md","ref":"concepts/server-proxy-endpoint-route.md","articles":[]},"previous":{"title":"我是用户：从订阅到连上","level":"2.5","depth":1,"path":"start/for-users.md","ref":"start/for-users.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.57"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"start/upgrade-backup.md","mtime":"2026-12-18T13:32:25.770Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-19T04:00:42.727Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"升级与备份","level":"2.6","depth":1,"next":{"title":"服务器、节点、线路","level":"3.1","depth":1,"path":"concepts/server-proxy-endpoint-route.md","ref":"concepts/server-proxy-endpoint-route.md","articles":[]},"previous":{"title":"我是用户：从订阅到连上","level":"2.5","depth":1,"path":"start/for-users.md","ref":"start/for-users.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.61"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"start/upgrade-backup.md","mtime":"2026-12-21T08:35:29.046Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-21T14:26:15.234Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>

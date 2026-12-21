@@ -384,7 +384,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.3" data-path="../../console/servers/access-mask.html">
+        <li class="chapter " data-level="4.6.3" data-path="../../console/servers/shared-listeners.html">
+            
+                <a href="../../console/servers/shared-listeners.html">
+            
+                    
+                    共享监听
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.6.4" data-path="../../console/servers/access-mask.html">
             
                 <a href="../../console/servers/access-mask.html">
             
@@ -397,7 +410,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.4" data-path="../../console/servers/bulk.html">
+        <li class="chapter " data-level="4.6.5" data-path="../../console/servers/bulk.html">
             
                 <a href="../../console/servers/bulk.html">
             
@@ -981,6 +994,32 @@
             
         </li>
     
+        <li class="chapter " data-level="6.1.9" data-path="hysteria2.html">
+            
+                <a href="hysteria2.html">
+            
+                    
+                    Hysteria2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="6.1.10" data-path="tuic.html">
+            
+                <a href="tuic.html">
+            
+                    
+                    TUIC
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -1175,6 +1214,7 @@
 <li>协议层加密与 TLS 是两层设置：加密材料仅 xray 支持，不能因传输被两核支持就将同一材料切给 sing-box。</li>
 <li>提前数据的两端表示不同：sing-box 使用字节数与固定请求头 <code>Sec-WebSocket-Protocol</code>，xray 客户端在路径附加 <code>?ed=N</code>；不要手工把该查询串填入服务端 <code>path</code>。</li>
 <li><code>xhttp</code> 没有 sing-box 与 mihomo 客户端投影，生成这两类订阅时会跳过，而不是输出无法使用的节点。</li>
+<li>启用 TLS 或 REALITY 且带有效 SNI 时，可挂到同台服务器的<a href="../../console/servers/shared-listeners.html">共享监听</a>共用公网 TCP 端口。</li>
 </ul>
 <h2 id="相关">相关</h2>
 <ul>
@@ -1224,7 +1264,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"VLESS","level":"6.1.1","depth":2,"next":{"title":"Shadowsocks","level":"6.1.2","depth":2,"path":"reference/protocols/shadowsocks.md","ref":"reference/protocols/shadowsocks.md","articles":[]},"previous":{"title":"协议配置字段","level":"6.1","depth":1,"path":"reference/protocols/index.md","ref":"reference/protocols/index.md","articles":[{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},{"title":"Shadowsocks","level":"6.1.2","depth":2,"path":"reference/protocols/shadowsocks.md","ref":"reference/protocols/shadowsocks.md","articles":[]},{"title":"Snell v5","level":"6.1.3","depth":2,"path":"reference/protocols/snell-v5.md","ref":"reference/protocols/snell-v5.md","articles":[]},{"title":"Snell v6","level":"6.1.4","depth":2,"path":"reference/protocols/snell-v6.md","ref":"reference/protocols/snell-v6.md","articles":[]},{"title":"mieru","level":"6.1.5","depth":2,"path":"reference/protocols/mieru.md","ref":"reference/protocols/mieru.md","articles":[]},{"title":"AnyTLS","level":"6.1.6","depth":2,"path":"reference/protocols/anytls.md","ref":"reference/protocols/anytls.md","articles":[]},{"title":"NaiveProxy","level":"6.1.7","depth":2,"path":"reference/protocols/naive.md","ref":"reference/protocols/naive.md","articles":[]},{"title":"SOCKS5","level":"6.1.8","depth":2,"path":"reference/protocols/socks5.md","ref":"reference/protocols/socks5.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.57"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/protocols/vless.md","mtime":"2026-12-09T20:29:21.221Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-19T04:00:42.727Z"},"basePath":"../..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"VLESS","level":"6.1.1","depth":2,"next":{"title":"Shadowsocks","level":"6.1.2","depth":2,"path":"reference/protocols/shadowsocks.md","ref":"reference/protocols/shadowsocks.md","articles":[]},"previous":{"title":"协议配置字段","level":"6.1","depth":1,"path":"reference/protocols/index.md","ref":"reference/protocols/index.md","articles":[{"title":"VLESS","level":"6.1.1","depth":2,"path":"reference/protocols/vless.md","ref":"reference/protocols/vless.md","articles":[]},{"title":"Shadowsocks","level":"6.1.2","depth":2,"path":"reference/protocols/shadowsocks.md","ref":"reference/protocols/shadowsocks.md","articles":[]},{"title":"Snell v5","level":"6.1.3","depth":2,"path":"reference/protocols/snell-v5.md","ref":"reference/protocols/snell-v5.md","articles":[]},{"title":"Snell v6","level":"6.1.4","depth":2,"path":"reference/protocols/snell-v6.md","ref":"reference/protocols/snell-v6.md","articles":[]},{"title":"mieru","level":"6.1.5","depth":2,"path":"reference/protocols/mieru.md","ref":"reference/protocols/mieru.md","articles":[]},{"title":"AnyTLS","level":"6.1.6","depth":2,"path":"reference/protocols/anytls.md","ref":"reference/protocols/anytls.md","articles":[]},{"title":"NaiveProxy","level":"6.1.7","depth":2,"path":"reference/protocols/naive.md","ref":"reference/protocols/naive.md","articles":[]},{"title":"SOCKS5","level":"6.1.8","depth":2,"path":"reference/protocols/socks5.md","ref":"reference/protocols/socks5.md","articles":[]},{"title":"Hysteria2","level":"6.1.9","depth":2,"path":"reference/protocols/hysteria2.md","ref":"reference/protocols/hysteria2.md","articles":[]},{"title":"TUIC","level":"6.1.10","depth":2,"path":"reference/protocols/tuic.md","ref":"reference/protocols/tuic.md","articles":[]}]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.61"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/protocols/vless.md","mtime":"2026-12-21T03:21:36.116Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-21T14:26:15.234Z"},"basePath":"../..","book":{"language":""}});
         });
     </script>
 </div>

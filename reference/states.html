@@ -384,7 +384,20 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.3" data-path="../console/servers/access-mask.html">
+        <li class="chapter " data-level="4.6.3" data-path="../console/servers/shared-listeners.html">
+            
+                <a href="../console/servers/shared-listeners.html">
+            
+                    
+                    共享监听
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="4.6.4" data-path="../console/servers/access-mask.html">
             
                 <a href="../console/servers/access-mask.html">
             
@@ -397,7 +410,7 @@
             
         </li>
     
-        <li class="chapter " data-level="4.6.4" data-path="../console/servers/bulk.html">
+        <li class="chapter " data-level="4.6.5" data-path="../console/servers/bulk.html">
             
                 <a href="../console/servers/bulk.html">
             
@@ -981,6 +994,32 @@
             
         </li>
     
+        <li class="chapter " data-level="6.1.9" data-path="protocols/hysteria2.html">
+            
+                <a href="protocols/hysteria2.html">
+            
+                    
+                    Hysteria2
+            
+                </a>
+            
+
+            
+        </li>
+    
+        <li class="chapter " data-level="6.1.10" data-path="protocols/tuic.html">
+            
+                <a href="protocols/tuic.html">
+            
+                    
+                    TUIC
+            
+                </a>
+            
+
+            
+        </li>
+    
 
             </ul>
             
@@ -1097,7 +1136,7 @@
                                 <section class="normal markdown-section">
                                 
                                 <h1 id="状态与原因码">状态与原因码</h1>
-<p>部署行的扣发原因、成品节点暂不提供的原因、应用态与应用原因，以及线路的拒因，全部闭集按码列出。</p>
+<p>部署行的扣发原因、端口跳跃段没下发的原因、成品节点暂不提供的原因、应用态与应用原因，以及线路的拒因，全部闭集按码列出。</p>
 <blockquote>
 <p>在哪里：网络 › 节点中查看部署；网络 › 线路中查看线路原因。</p>
 </blockquote>
@@ -1105,7 +1144,7 @@
 <p>先分清面板有没有发（<code>standing.emission</code>），再看机器有没有实际承载（<code>standing.receipt</code>），以及所在服务器的承载平面是否正常（<code>standing.carriage_fault</code>）。<code>standing.emission.state == "unknown"</code> 表示面板此刻答不出上一轮发没发，为什么答不出看 <code>standing.emission.unknown_reason</code>：<code>server_offline</code>（服务器离线）、<code>not_yet_assembled</code>（已连上、这条连接上还没装配）、<code>released_pending_assembly</code>（上一轮被当场可读的判定拿掉、那个判定现已放行、等下一轮装配）；此时空 <code>reason</code> 不证明材料正常；只有 <code>state == "emitted"</code>（且 <code>reason</code> 为空），才表示最近装配已下发。下发成功也不等于应用成功。</p>
 <p>修法栏留空表示该码没有单独的固定修法，不能据此推断“重启即可”。</p>
 <h2 id="扣发原因">扣发原因</h2>
-<p>部署 <code>standing.emission.reason</code> 的 11 个非空值如下；承载平面故障由 <code>standing.carriage_fault</code> 独立表达，不再混入扣发原因。</p>
+<p>部署 <code>standing.emission.reason</code> 的 14 个非空值如下；承载平面故障由 <code>standing.carriage_fault</code> 独立表达，不再混入扣发原因。</p>
 <table>
 <thead>
 <tr>
@@ -1166,9 +1205,42 @@
 <td>推送所需代理内核；若材料也缺失，还须修复材料</td>
 </tr>
 <tr>
+<td><code>quic_inbound_unsupported</code></td>
+<td>服务器的 agent 或代理内核不支持 QUIC 入站（Hysteria2、TUIC）</td>
+<td>升级 agent，并推送面板提供的 sing-box</td>
+</tr>
+<tr>
+<td><code>port_per_transport_unsupported</code></td>
+<td>服务器的 agent 没报同口分传输能力，机器上同一个端口有两张面，后建的那张不下发</td>
+<td>升级 agent，或把这张面改到别的端口</td>
+</tr>
+<tr>
+<td><code>shared_listener_unsupported</code></td>
+<td>服务器的 agent 不支持共享监听，挂在共享监听上的面不下发</td>
+<td>升级 agent，或把这张面从共享监听上卸下</td>
+</tr>
+<tr>
 <td><code>server_disabled</code></td>
 <td>服务器已停用或已退役</td>
 <td>重新启用，或用安装命令重新绑定机器</td>
+</tr>
+</tbody>
+</table>
+<h2 id="端口跳跃段没下发的原因">端口跳跃段没下发的原因</h2>
+<p>部署设了端口跳跃段、而面板此刻不把它发给所在机器时，部署的 <code>port_hopping_withheld_reason</code> 给出原因；空表示照常下发或没设跳跃段。跳跃段没下发时这张部署本身照常下发，分享行与订阅只带主端口；原因消除后跳跃段随下一轮下发补回，不用重存部署。</p>
+<table>
+<thead>
+<tr>
+<th>码</th>
+<th>含义</th>
+<th>修法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>port_hopping_unsupported</code></td>
+<td>服务器的 agent 没报端口跳跃能力（agent 降级或换装了旧版，或机器上的 nft 不可写）</td>
+<td>升级 agent，或清掉这张部署的端口跳跃段</td>
 </tr>
 </tbody>
 </table>
@@ -1244,7 +1316,7 @@
 </tbody>
 </table>
 <h2 id="应用原因">应用原因</h2>
-<p><code>standing.receipt.reason</code> 与回执态取自同一实体报告；空值表示没有原因或没有报告。下表是完整的 22 码词表，其中设备与目标类原因也供其他数据面实体使用，不表示每种部署都会遇到全部原因。</p>
+<p><code>standing.receipt.reason</code> 与回执态取自同一实体报告；空值表示没有原因或没有报告。下表是完整的 24 码词表，其中设备与目标类原因也供其他数据面实体使用，不表示每种部署都会遇到全部原因。</p>
 <table>
 <thead>
 <tr>
@@ -1364,6 +1436,16 @@
 <td>设备存在，但实际读取为未启动状态</td>
 <td>agent 程序会尝试拉起自管出口设备；被拒原因见错误文本，代理核自有设备由代理核恢复</td>
 </tr>
+<tr>
+<td><code>port_hopping_nft_unwritable</code></td>
+<td>这台服务器不能改 nft 规则，端口跳跃没有生效；主端口照常服务</td>
+<td>在该服务器装好可用的 nft 并给 agent 程序写权限后重启 agent 程序，或去掉这张面的跳跃段；规则写进去后自行清除</td>
+</tr>
+<tr>
+<td><code>port_hopping_port_in_use</code></td>
+<td>端口跳跃段里有端口被其他进程占用，这些端口没有并进跳跃；段里其余端口与主端口照常服务</td>
+<td>在该服务器腾出端口（错误文本写出端口与占用它的进程），腾出后自动并回；或把跳跃段改到不相撞的一段</td>
+</tr>
 </tbody>
 </table>
 <h2 id="线路运行拒因">线路运行拒因</h2>
@@ -1459,6 +1541,81 @@
 </tr>
 </tbody>
 </table>
+<h2 id="共享监听写拒因">共享监听写拒因</h2>
+<p>挂载部署或修改已挂载部署时，写口与候选预检分别返回 <code>deployment_unmountable</code>（不能挂）或 <code>deployment_mounted</code>（已挂载，须先卸下），并通过 <code>field</code> 给出以下具体原因：</p>
+<table>
+<thead>
+<tr>
+<th>码</th>
+<th><code>field</code></th>
+<th>含义</th>
+<th>修法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>deployment_unmountable</code></td>
+<td><code>shared_listener.protocol</code></td>
+<td>协议不承载于 TCP 或不支持挂到共享监听</td>
+<td>换用支持挂载的 TCP TLS / REALITY 协议</td>
+</tr>
+<tr>
+<td><code>deployment_unmountable</code></td>
+<td><code>shared_listener.security</code></td>
+<td>安全层不是 TLS 或 REALITY</td>
+<td>改为 TLS 或 REALITY</td>
+</tr>
+<tr>
+<td><code>deployment_unmountable</code></td>
+<td><code>shared_listener.route_key</code></td>
+<td>缺少可用于分流的 SNI</td>
+<td>补齐协议配置或部署的 SNI</td>
+</tr>
+<tr>
+<td><code>deployment_unmountable</code></td>
+<td><code>shared_listener.advertised_port</code></td>
+<td>设置了订阅端口覆写</td>
+<td>清除订阅端口覆写后再挂</td>
+</tr>
+<tr>
+<td><code>deployment_unmountable</code></td>
+<td><code>shared_listener.dedicated</code></td>
+<td>专用部署不能挂到共享监听</td>
+<td>改用普通部署</td>
+</tr>
+<tr>
+<td><code>deployment_unmountable</code></td>
+<td><code>shared_listener.tunnel_forward</code></td>
+<td>已被隧道端口转发前接</td>
+<td>先移除对应的隧道端口转发</td>
+</tr>
+<tr>
+<td><code>deployment_unmountable</code></td>
+<td><code>shared_listener.route_key_taken</code></td>
+<td>目标共享监听上已有另一张协议面占用相同 SNI</td>
+<td>更换 SNI 或挂到另一条共享监听</td>
+</tr>
+<tr>
+<td><code>deployment_mounted</code></td>
+<td><code>shared_listener.listen_port</code></td>
+<td>已挂载的协议面监听端口跟随共享监听，不能单独改口</td>
+<td>先从共享监听卸下</td>
+</tr>
+<tr>
+<td><code>deployment_mounted</code></td>
+<td><code>shared_listener.listen_bind</code></td>
+<td>已挂载的协议面监听绑定跟随共享监听，不能单独改绑定</td>
+<td>先从共享监听卸下</td>
+</tr>
+<tr>
+<td><code>deployment_mounted</code></td>
+<td><code>shared_listener.mounted</code></td>
+<td>协议面已经挂在共享监听上，不能重复挂载</td>
+<td>如需换监听，先卸下再挂</td>
+</tr>
+</tbody>
+</table>
+<p>此外，当共享监听与代理内核之间切换端口持有者时，代理核应用结果原因会记录 <code>port_owner_changed</code>（表示因端口归属变化触发核重载，非故障）。</p>
 <h2 id="注意">注意</h2>
 <ul>
 <li>缺代理内核与缺证书可以同时存在；先报缺代理内核不表示证书已通过校验。</li>
@@ -1468,6 +1625,7 @@
 <h2 id="相关">相关</h2>
 <ul>
 <li><a href="../console/proxy-endpoints/deployments.html">部署与应用态</a></li>
+<li><a href="../console/servers/shared-listeners.html">共享监听</a></li>
 <li><a href="../concepts/two-planes.html">面板与机器两个平面</a></li>
 <li><a href="network-requirements.html">端口与网络要求</a></li>
 </ul>
@@ -1514,7 +1672,7 @@
     <script>
         var gitbook = gitbook || [];
         gitbook.push(function() {
-            gitbook.page.hasChanged({"page":{"title":"状态与原因码","level":"6.4","depth":1,"next":{"title":"端口与网络要求","level":"6.5","depth":1,"path":"reference/network-requirements.md","ref":"reference/network-requirements.md","articles":[]},"previous":{"title":"能力位","level":"6.3","depth":1,"path":"reference/access-mask.md","ref":"reference/access-mask.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.57"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/states.md","mtime":"2026-12-18T00:47:15.786Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-19T04:00:42.727Z"},"basePath":"..","book":{"language":""}});
+            gitbook.page.hasChanged({"page":{"title":"状态与原因码","level":"6.4","depth":1,"next":{"title":"端口与网络要求","level":"6.5","depth":1,"path":"reference/network-requirements.md","ref":"reference/network-requirements.md","articles":[]},"previous":{"title":"能力位","level":"6.3","depth":1,"path":"reference/access-mask.md","ref":"reference/access-mask.md","articles":[]},"dir":"ltr"},"config":{"plugins":["-sharing","-fontsettings"],"styles":{"website":"styles/website.css"},"pluginsConfig":{"highlight":{},"search":{},"lunr":{"maxIndexSize":1000000,"ignoreSpecialCharacters":false},"theme-default":{"styles":{"website":"styles/website.css","pdf":"styles/pdf.css","epub":"styles/epub.css","mobi":"styles/mobi.css","ebook":"styles/ebook.css","print":"styles/print.css"},"showLevel":false}},"theme":"default","pdf":{"pageNumbers":true,"fontSize":12,"fontFamily":"Arial","paperSize":"a4","chapterMark":"pagebreak","pageBreaksBefore":"/","margin":{"right":62,"left":62,"top":56,"bottom":56},"embedFonts":false},"structure":{"langs":"LANGS.md","readme":"README.md","glossary":"GLOSSARY.md","summary":"SUMMARY.md"},"variables":{"version":"v1.0.3-dev.61"},"title":"weir 手册","language":"zh-hans","gitbook":"*"},"file":{"path":"reference/states.md","mtime":"2026-12-21T03:21:36.117Z","type":"markdown"},"gitbook":{"version":"6.2.2","time":"2026-12-21T14:26:15.234Z"},"basePath":"..","book":{"language":""}});
         });
     </script>
 </div>
